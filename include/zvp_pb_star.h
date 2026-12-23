@@ -23,6 +23,7 @@ extern "C" {
  * ========================================================================== */
 
 #define ZVP_PB_STAR_PATH_MAX          192
+#define ZVP_PB_STAR_QUEUE_MAX         64u
 #define ZVP_PB_STAR_HOLD_MS           500u
 #define ZVP_PB_STAR_TOAST_MS          2200u
 #define ZVP_PB_STAR_REMOVE_QUIET_MS   300u
@@ -32,7 +33,11 @@ extern "C" {
 #define ZVP_PB_STAR_BTN_Y             8
 #define ZVP_PB_STAR_BTN_Y_BELOW_STATUS 40
 #define ZVP_PB_STAR_BTN_W             104
-#define ZVP_PB_STAR_BTN_H             44
+#define ZVP_PB_STAR_BTN_H             42
+#define ZVP_PB_STAR_COPY_BTN_X        502
+#define ZVP_PB_STAR_COPY_BTN_Y        56
+#define ZVP_PB_STAR_COPY_BTN_W        128
+#define ZVP_PB_STAR_COPY_BTN_H        42
 
 typedef enum zvp_pb_star_media_kind {
     ZVP_PB_STAR_MEDIA_NONE = 0,
@@ -53,13 +58,32 @@ typedef struct zvp_pb_star_item {
 
 typedef struct zvp_pb_star_ui_state {
     bool visible;
+    bool queued;
     bool starred;
     bool busy;
+    uint16_t queue_count;
+    uint16_t batch_cur;
+    uint16_t batch_total;
     uint8_t progress_pct;
     zvp_pb_star_media_kind_t kind;
     char toast[48];
     bool toast_is_err;
 } zvp_pb_star_ui_state_t;
+
+typedef struct zvp_pb_star_queue {
+    zvp_pb_star_item_t items[ZVP_PB_STAR_QUEUE_MAX];
+    uint32_t           count;
+} zvp_pb_star_queue_t;
+
+int  zvp_pb_star_queue_find(const zvp_pb_star_queue_t *q, const zvp_pb_star_item_t *it);
+int  zvp_pb_star_queue_toggle(zvp_pb_star_queue_t *q, const zvp_pb_star_item_t *it);
+void zvp_pb_star_queue_clear(zvp_pb_star_queue_t *q);
+bool zvp_pb_star_pick_copy_file(const zvp_pb_star_item_t *it,
+                                bool has_primary,
+                                bool has_raw,
+                                const char **out_src,
+                                const char **out_dst,
+                                bool *out_is_raw);
 
 /* 纯逻辑：中央键长按 0.5s 状态机（宿主单测直接覆盖） */
 typedef struct zvp_pb_star_hold {
@@ -84,6 +108,7 @@ void zvp_pb_star_note_remove(const char *path);
 bool zvp_pb_star_tick(uint64_t now_ms);
 void zvp_pb_star_request_toggle(const char *src_tag);
 void zvp_pb_star_request_toggle_async(void);
+void zvp_pb_star_request_copy_all(const char *src_tag);
 bool zvp_pb_star_get_ui_state(zvp_pb_star_ui_state_t *out);
 bool zvp_pb_star_is_active(void);
 void zvp_pb_star_reset(void);

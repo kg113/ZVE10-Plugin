@@ -532,10 +532,12 @@ void zvp_ui_sync_overlay(zvp_ui_t *ui)
     bool show_pb_star = (!show_menu && !show_drawer) &&
                         zvp_pb_star_get_ui_state(&star_st);
     bool show_pb_star_btn = show_pb_star && star_st.visible;
+    bool show_pb_star_copy_btn = show_pb_star && ((star_st.visible && star_st.queue_count > 0u) || star_st.busy);
 #else
     bool show_pb_focus = false;
     bool show_pb_star = false;
     bool show_pb_star_btn = false;
+    bool show_pb_star_copy_btn = false;
 #endif
     bool asp_pb = false;
 #if ZVP_FEAT_ASPECT
@@ -726,6 +728,9 @@ void zvp_ui_sync_overlay(zvp_ui_t *ui)
                                   ZVP_PB_STAR_BTN_X,
                                   ZVP_PB_STAR_BTN_Y,
                                   ZVP_PB_STAR_BTN_W, ZVP_PB_STAR_BTN_H);
+        zvp_input_set_extra_float(&rt->input, ZVP_FLOAT_SLOT_PB_STAR_COPY, show_pb_star_copy_btn,
+                                  ZVP_PB_STAR_COPY_BTN_X, ZVP_PB_STAR_COPY_BTN_Y,
+                                  ZVP_PB_STAR_COPY_BTN_W, ZVP_PB_STAR_COPY_BTN_H);
 #endif
         zvp_bridge_set_overlay_visible(&rt->bridge, true);
         s_was_overlay = true;
@@ -763,6 +768,9 @@ void zvp_ui_sync_overlay(zvp_ui_t *ui)
         zvp_input_set_extra_float(&rt->input, ZVP_FLOAT_SLOT_PB_STAR, false,
                                   ZVP_PB_STAR_BTN_X, ZVP_PB_STAR_BTN_Y,
                                   ZVP_PB_STAR_BTN_W, ZVP_PB_STAR_BTN_H);
+        zvp_input_set_extra_float(&rt->input, ZVP_FLOAT_SLOT_PB_STAR_COPY, false,
+                                  ZVP_PB_STAR_COPY_BTN_X, ZVP_PB_STAR_COPY_BTN_Y,
+                                  ZVP_PB_STAR_COPY_BTN_W, ZVP_PB_STAR_COPY_BTN_H);
 #endif
         if (ui->built) {
             if (ui->m1_shell) {
@@ -992,6 +1000,9 @@ void zvp_ui_reset_state(zvp_ui_t *ui)
             zvp_input_set_extra_float(&rt->input, ZVP_FLOAT_SLOT_PB_STAR, false,
                                       ZVP_PB_STAR_BTN_X, ZVP_PB_STAR_BTN_Y,
                                       ZVP_PB_STAR_BTN_W, ZVP_PB_STAR_BTN_H);
+            zvp_input_set_extra_float(&rt->input, ZVP_FLOAT_SLOT_PB_STAR_COPY, false,
+                                      ZVP_PB_STAR_COPY_BTN_X, ZVP_PB_STAR_COPY_BTN_Y,
+                                      ZVP_PB_STAR_COPY_BTN_W, ZVP_PB_STAR_COPY_BTN_H);
         }
 #endif
         if (ui->built) {

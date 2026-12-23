@@ -12173,6 +12173,64 @@ int main(void)
         zvp_pb_star_hold_set_ready(&h, false);
         assert(!zvp_pb_star_hold_tick(&h, 4600u));
         assert(zvp_pb_star_hold_event(&h, ZVP_EV_ENTER_RELEASE, 4700u) == ZVP_CENTER_CONSUME);
+
+        /* 多选队列与 RAW 优先复制策略 */
+        zvp_pb_star_queue_t q;
+        zvp_pb_star_queue_clear(&q);
+        assert(q.count == 0u);
+
+        zvp_pb_star_item_t p1, p2, v1;
+        assert(zvp_pb_star_resolve_path("B:/DCIM/108MSDCF/DSC00001.JPG", 0, &p1));
+        assert(zvp_pb_star_resolve_path("B:/DCIM/108MSDCF/DSC00002.JPG", 0, &p2));
+        assert(zvp_pb_star_resolve_path("B:/PRIVATE/M4ROOT/CLIP/C0001.MP4", 0, &v1));
+
+        assert(zvp_pb_star_queue_toggle(&q, &p1) == 1 && q.count == 1u);
+        assert(zvp_pb_star_queue_find(&q, &p1) == 0);
+        assert(zvp_pb_star_queue_toggle(&q, &p2) == 1 && q.count == 2u);
+        assert(zvp_pb_star_queue_toggle(&q, &v1) == 1 && q.count == 3u);
+        /* 移出中间项并保持顺序紧凑 */
+        assert(zvp_pb_star_queue_toggle(&q, &p2) == 0 && q.count == 2u);
+        assert(zvp_pb_star_queue_find(&q, &p2) == -1);
+        assert(zvp_pb_star_queue_find(&q, &v1) == 1);
+
+        /* 队列上限 64 */
+        zvp_pb_star_queue_clear(&q);
+        for (uint32_t i = 0u; i < ZVP_PB_STAR_QUEUE_MAX; ++i) {
+            char path[64];
+            snprintf(path, sizeof(path), "B:/DCIM/100MSDCF/DSC%05u.JPG", (unsigned)i);
+            zvp_pb_star_item_t pi;
+            assert(zvp_pb_star_resolve_path(path, 0, &pi));
+            assert(zvp_pb_star_queue_toggle(&q, &pi) == 1);
+        }
+        assert(q.count == ZVP_PB_STAR_QUEUE_MAX);
+        zvp_pb_star_item_t extra;
+        assert(zvp_pb_star_resolve_path("B:/DCIM/100MSDCF/DSC99999.JPG", 0, &extra));
+        assert(zvp_pb_star_queue_toggle(&q, &extra) == -1);
+
+        /* RAW 优先策略：RAW+JPG -> RAW, RAW-only -> RAW, JPG-only -> JPG, HIF -> HIF, Video -> MP4 */
+        const char *src = NULL, *dst = NULL;
+        bool is_raw = false;
+        assert(zvp_pb_star_pick_copy_file(&p1, true, true, &src, &dst, &is_raw));
+        assert(is_raw && strcmp(src, "B:/DCIM/108MSDCF/DSC00001.ARW") == 0);
+        assert(strcmp(dst, "B:/STARED/DSC00001.ARW") == 0);
+
+        assert(zvp_pb_star_pick_copy_file(&p1, false, true, &src, &dst, &is_raw));
+        assert(is_raw && strcmp(src, "B:/DCIM/108MSDCF/DSC00001.ARW") == 0);
+
+        assert(zvp_pb_star_pick_copy_file(&p1, true, false, &src, &dst, &is_raw));
+        assert(!is_raw && strcmp(src, "B:/DCIM/108MSDCF/DSC00001.JPG") == 0);
+        assert(strcmp(dst, "B:/STARED/DSC00001.JPG") == 0);
+
+        zvp_pb_star_item_t h1;
+        assert(zvp_pb_star_resolve_path("B:/DCIM/100MSDCF/DSC00009.HIF", 0, &h1));
+        assert(zvp_pb_star_pick_copy_file(&h1, true, false, &src, &dst, &is_raw));
+        assert(!is_raw && strcmp(src, "B:/DCIM/100MSDCF/DSC00009.HIF") == 0);
+
+        assert(zvp_pb_star_pick_copy_file(&v1, true, false, &src, &dst, &is_raw));
+        assert(!is_raw && strcmp(src, "B:/PRIVATE/M4ROOT/CLIP/C0001.MP4") == 0);
+
+        assert(!zvp_pb_star_pick_copy_file(&p1, false, false, &src, &dst, &is_raw));
+        assert(!zvp_pb_star_pick_copy_file(&v1, false, false, &src, &dst, &is_raw));
     }
 #endif
     printf("[通过] zvp 全部核心逻辑单元测试通过！\n");
