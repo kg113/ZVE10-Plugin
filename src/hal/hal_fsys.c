@@ -193,6 +193,16 @@ int zvp_hal_remove_file(const char *path)
     if (!path || !path[0]) {
         return -EINVAL;
     }
+    if (is_fsys_drive_path(path)) {
+        resolve_fsys_syms();
+        if (!s_fsys_remove) {
+            return -ENOSYS;
+        }
+        zvp_hal_fsys_io_lock();
+        int rc = s_fsys_remove(path);
+        zvp_hal_fsys_io_unlock();
+        return rc;
+    }
     if (unlink(path) != 0 && errno != ENOENT) {
         return -(errno > 0 ? errno : EIO);
     }

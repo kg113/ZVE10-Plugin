@@ -83,6 +83,7 @@ void zvp_pb_star_note_open_ex(const char *path, int mode);
 void zvp_pb_star_note_remove(const char *path);
 bool zvp_pb_star_tick(uint64_t now_ms);
 void zvp_pb_star_request_toggle(const char *src_tag);
+void zvp_pb_star_request_toggle_async(void);
 bool zvp_pb_star_get_ui_state(zvp_pb_star_ui_state_t *out);
 bool zvp_pb_star_is_active(void);
 void zvp_pb_star_reset(void);

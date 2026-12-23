@@ -1,5 +1,6 @@
 #define _GNU_SOURCE
 #include "zvp_pb_star.h"
+#include "zvp_abi.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -358,6 +359,7 @@ static bool              s_toast_err = false;
 static uint64_t          s_toast_until_ms = 0u;
 
 static zvp_pb_star_hold_t s_hold;
+static volatile int       s_pending_toggle = 0;
 
 static star_fn_pb_open_t s_fn_pb_open = NULL;
 
@@ -585,8 +587,9 @@ void zvp_pb_star_request_toggle(const char *src_tag)
         __atomic_store_n(&s_busy, 0, __ATOMIC_RELEASE);
         return;
     }
+    bool want_star = !s_cur_starred;
     job->item = s_cur;
-    job->want_star = !s_cur_starred;
+    job->want_star = want_star;
 
     __atomic_store_n(&s_worker_done, 0, __ATOMIC_RELEASE);
     __atomic_store_n(&s_progress_pct, 0, __ATOMIC_RELEASE);
@@ -608,7 +611,12 @@ void zvp_pb_star_request_toggle(const char *src_tag)
     }
     (void)pthread_detach(th);
     zvp_logf("[pbstar] toggle(%s) %s %s", src_tag ? src_tag : "?",
-             job->want_star ? "STAR" : "UNSTAR", s_cur.stem);
+             want_star ? "STAR" : "UNSTAR", s_cur.stem);
+}
+
+void zvp_pb_star_request_toggle_async(void)
+{
+    __atomic_store_n(&s_pending_toggle, 1, __ATOMIC_RELEASE);
 }
 
 bool zvp_pb_star_tick(uint64_t now_ms)
@@ -700,6 +708,7 @@ bool zvp_pb_star_tick(uint64_t now_ms)
         }
     }
 
+#if ZVP_FEAT_ZOOM_LEVER
     /* 6. 更新中央键 0.5s 长按就绪状态并推进定时判定 */
     const zvp_runtime_t *rt = zvp_runtime_get();
     bool ui_clear = rt && !rt->input.menu_visible && !rt->input.lut_drawer_open &&
@@ -708,10 +717,12 @@ bool zvp_pb_star_tick(uint64_t now_ms)
                  (__atomic_load_n(&s_busy, __ATOMIC_ACQUIRE) == 0) &&
                  ui_clear && zvp_bridge_center_replay_available();
     zvp_pb_star_hold_set_ready(&s_hold, ready);
-    if (zvp_pb_star_hold_tick(&s_hold, now_ms)) {
+    if (zvp_pb_star_hold_tick(&s_hold, now_ms) ||
+        __atomic_exchange_n(&s_pending_toggle, 0, __ATOMIC_ACQ_REL) != 0) {
         zvp_pb_star_request_toggle("center_hold");
         changed = true;
     }
+#endif
 
     return changed;
 }
@@ -756,6 +767,7 @@ void zvp_pb_star_reset(void)
     s_toast_err = false;
     s_toast_until_ms = 0u;
     s_last_seen_pct = -1;
+    __atomic_store_n(&s_pending_toggle, 0, __ATOMIC_RELEASE);
     zvp_pb_star_hold_set_ready(&s_hold, false);
 }
 
@@ -780,6 +792,7 @@ void zvp_pb_star_note_open_ex(const char *path, int mode) { (void)path; (void)mo
 void zvp_pb_star_note_remove(const char *path) { (void)path; }
 bool zvp_pb_star_tick(uint64_t now_ms) { (void)now_ms; return false; }
 void zvp_pb_star_request_toggle(const char *src_tag) { (void)src_tag; }
+void zvp_pb_star_request_toggle_async(void) {}
 bool zvp_pb_star_get_ui_state(zvp_pb_star_ui_state_t *out)
 {
     if (out) memset(out, 0, sizeof(*out));

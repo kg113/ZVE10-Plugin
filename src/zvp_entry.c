@@ -4173,7 +4173,7 @@ void *_ZN12InputService11createEventEmh(void *self, unsigned long ev_id, unsigne
     static long center_press_tid;
     uint32_t event = (uint32_t)ev_id;
     uint32_t base = event & 0xfffffff0u;
-#if ZVP_FEAT_ZOOM_LEVER || ZVP_FEAT_PB_FOCUS
+#if ZVP_FEAT_ZOOM_LEVER
     if (g_rt.plugin_active && base == ZVP_KEY_ENTER && flag == 4u) {
         if (__atomic_load_n(&replay_tid, __ATOMIC_ACQUIRE) == tid)
             return real_fn ? real_fn(self, ev_id, flag) : NULL;
@@ -4181,7 +4181,7 @@ void *_ZN12InputService11createEventEmh(void *self, unsigned long ev_id, unsigne
 #if ZVP_FEAT_PB_FOCUS
         zvp_center_action_t sact = zvp_pb_star_center_event(event, now);
         if (sact == ZVP_CENTER_OPEN) {
-            zvp_pb_star_request_toggle("center_hold");
+            zvp_pb_star_request_toggle_async();
             return NULL;
         }
         if (sact == ZVP_CENTER_CONSUME) {
@@ -4220,7 +4220,7 @@ void *_ZN12InputService11createEventEmh(void *self, unsigned long ev_id, unsigne
 #endif
     }
 #endif
-#if ZVP_FEAT_PB_FOCUS
+#if ZVP_FEAT_PB_FOCUS && ZVP_FEAT_ZOOM_LEVER
     if (g_rt.plugin_active && (base == ZVP_KEY_MENU || is_shutter_event_id(ev_id) ||
                                is_power_event_id(ev_id)) && zvp_pb_star_center_pending())
         zvp_pb_star_set_center_ready(false);
@@ -4241,10 +4241,8 @@ void *_ZN12InputService11createEventEmh(void *self, unsigned long ev_id, unsigne
                                is_power_event_id(ev_id)) && zvp_input_center_pending(&g_rt.input))
         zvp_input_set_center_ready(&g_rt.input, false);
 #else
-#if !ZVP_FEAT_PB_FOCUS
     (void)replay_tid;
     (void)center_press_tid;
-#endif
     (void)enqueue_mode_dial_actions;
     (void)enqueue_wheel_pulse;
 #endif

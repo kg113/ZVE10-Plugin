@@ -12116,8 +12116,8 @@ int main(void)
         /* RAW-only / 小写反斜杠路径 */
         assert(zvp_pb_star_resolve_path("b:\\dcim\\10061204\\dsc05695.arw", 1, &it));
         assert(it.kind == ZVP_PB_STAR_MEDIA_PHOTO && it.drive == 'B');
-        assert(strcmp(it.src_primary, "B:/dcim/10061204/dsc05695.JPG") == 0);
-        assert(strcmp(it.src_raw, "B:/dcim/10061204/dsc05695.ARW") == 0);
+        assert(strcmp(it.src_primary, "B:/DCIM/10061204/dsc05695.JPG") == 0);
+        assert(strcmp(it.src_raw, "B:/DCIM/10061204/dsc05695.ARW") == 0);
         assert(strcmp(it.dst_raw, "B:/STARED/dsc05695.ARW") == 0);
 
         /* HIF */

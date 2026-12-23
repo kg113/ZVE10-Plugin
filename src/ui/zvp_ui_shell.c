@@ -637,12 +637,7 @@ void zvp_ui_sync_overlay(zvp_ui_t *ui)
                     ensure_overlay_root(ui);
                 }
             }
-    #if ZVP_FEAT_PB_FOCUS
-        zvp_input_set_extra_float(&rt->input, ZVP_FLOAT_SLOT_PB_STAR, false,
-                                  ZVP_PB_STAR_BTN_X, ZVP_PB_STAR_BTN_Y,
-                                  ZVP_PB_STAR_BTN_W, ZVP_PB_STAR_BTN_H);
-#endif
-        if (ui->built) {
+            if (ui->built) {
                 if (ui->m1_shell) {
                     zvp_ui_set_hidden_if_changed(ui->m1_shell, (!show_menu || ui->workbench_mode));
                 }
