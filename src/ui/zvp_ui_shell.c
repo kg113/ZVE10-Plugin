@@ -653,7 +653,7 @@ void zvp_ui_sync_overlay(zvp_ui_t *ui)
 #if ZVP_FEAT_PB_FOCUS
                 zvp_ui_overlay_pb_focus_sync(ui, show_pb_focus, pb_x, pb_y, pb_w, pb_h);
                 zvp_ui_overlay_pb_star_sync(ui, show_pb_star,
-                                            show_status ? ZVP_PB_STAR_BTN_Y_BELOW_STATUS : ZVP_PB_STAR_BTN_Y,
+                                            ZVP_PB_STAR_BTN_Y,
                                             &star_st);
 #endif
                 zvp_ui_overlay_status_sync(ui, show_status, rt);
@@ -672,7 +672,7 @@ void zvp_ui_sync_overlay(zvp_ui_t *ui)
 #if ZVP_FEAT_PB_FOCUS
                 zvp_ui_overlay_pb_focus_sync(ui, show_pb_focus, pb_x, pb_y, pb_w, pb_h);
                 zvp_ui_overlay_pb_star_sync(ui, show_pb_star,
-                                            show_status ? ZVP_PB_STAR_BTN_Y_BELOW_STATUS : ZVP_PB_STAR_BTN_Y,
+                                            ZVP_PB_STAR_BTN_Y,
                                             &star_st);
 #endif
                 zvp_ui_overlay_status_sync(ui, show_status, rt);
@@ -724,7 +724,7 @@ void zvp_ui_sync_overlay(zvp_ui_t *ui)
 #if ZVP_FEAT_PB_FOCUS
         zvp_input_set_extra_float(&rt->input, ZVP_FLOAT_SLOT_PB_STAR, show_pb_star_btn,
                                   ZVP_PB_STAR_BTN_X,
-                                  show_status ? ZVP_PB_STAR_BTN_Y_BELOW_STATUS : ZVP_PB_STAR_BTN_Y,
+                                  ZVP_PB_STAR_BTN_Y,
                                   ZVP_PB_STAR_BTN_W, ZVP_PB_STAR_BTN_H);
 #endif
         zvp_bridge_set_overlay_visible(&rt->bridge, true);

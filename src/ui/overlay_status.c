@@ -13,11 +13,9 @@
  * ========================================================================== */
 #define ZVP_OV_WIN_W      264
 #define ZVP_OV_WIN_H      30
-#define ZVP_OV_WIN_Y      42
-#define ZVP_OV_WIN_RIGHT  628   /* 原厂右上角电池图标右缘（458 + 170） */
-#define ZVP_OV_WIN_X      (ZVP_OV_WIN_RIGHT - ZVP_OV_WIN_W)
+#define ZVP_OV_WIN_Y      8
+#define ZVP_OV_WIN_X      ((ZVP_SCREEN_WIDTH - ZVP_OV_WIN_W) / 2)
 #define ZVP_OV_TEXT_Y     5
-#define ZVP_OV_PAD_R      2
 
 #if ZVP_FEAT_LUT
 /* 左下角当前滤镜名浮窗：紧贴原厂底部拍照参数栏（y=428..479）上沿 */
@@ -225,7 +223,7 @@ static void ov_relayout(void)
         }
     }
 
-    int32_t x = ZVP_OV_WIN_W - ZVP_OV_PAD_R - total;
+    int32_t x = (ZVP_OV_WIN_W - total) / 2;
     if (x < 0) {
         x = 0;
     }
