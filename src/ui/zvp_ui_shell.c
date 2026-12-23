@@ -4,6 +4,7 @@
 #endif
 #if ZVP_FEAT_PB_FOCUS
 #include "zvp_pb_focus.h"
+#include "zvp_pb_star.h"
 #endif
 #if ZVP_FEAT_FOCUS_BRACKET
 #include "zvp_focus_bracket.h"
@@ -323,6 +324,7 @@ void zvp_ui_build(zvp_ui_t *ui)
 #endif
 #if ZVP_FEAT_PB_FOCUS
     zvp_ui_overlay_pb_focus_build(ui, ui->scr);
+    zvp_ui_overlay_pb_star_build(ui, ui->scr);
 #endif
     zvp_ui_overlay_status_build(ui, ui->scr);
 
@@ -526,14 +528,20 @@ void zvp_ui_sync_overlay(zvp_ui_t *ui)
     int pb_x = 0, pb_y = 0, pb_w = 0, pb_h = 0;
     bool show_pb_focus = (!show_menu && !show_drawer) &&
                          zvp_pb_focus_screen_rect(&pb_x, &pb_y, &pb_w, &pb_h);
+    zvp_pb_star_ui_state_t star_st;
+    bool show_pb_star = (!show_menu && !show_drawer) &&
+                        zvp_pb_star_get_ui_state(&star_st);
+    bool show_pb_star_btn = show_pb_star && star_st.visible;
 #else
     bool show_pb_focus = false;
+    bool show_pb_star = false;
+    bool show_pb_star_btn = false;
 #endif
     bool asp_pb = false;
 #if ZVP_FEAT_ASPECT
     asp_pb = rt->aspect.hw.camera_in_playback;
 #endif
-    bool pb_open = show_pb_focus || asp_pb || rt->input.playback_active;
+    bool pb_open = show_pb_focus || show_pb_star_btn || asp_pb || rt->input.playback_active;
 
 #if ZVP_FEAT_SOUND
     bool show_mini = (!show_menu && !show_drawer && !pb_open && rt->mini_widget_enabled);
@@ -602,7 +610,8 @@ void zvp_ui_sync_overlay(zvp_ui_t *ui)
 #endif
 
     bool need_overlay = show_menu || show_drawer || show_mini || show_pal || show_pal_picker ||
-                        show_aspect || show_toast || show_pb_focus || show_fb_hud || show_fbrk_hud ||
+                        show_aspect || show_toast || show_pb_focus || show_pb_star ||
+                        show_fb_hud || show_fbrk_hud ||
                         show_dexp_hud || show_dexp_ghost || show_pose || show_status ||
                         show_lut_badge;
     static bool s_was_overlay = false;
@@ -621,13 +630,19 @@ void zvp_ui_sync_overlay(zvp_ui_t *ui)
 #if ZVP_FEAT_PB_FOCUS
                 } else if (need_overlay) {
                     zvp_ui_overlay_pb_focus_build(ui, lv_screen_active());
+                    zvp_ui_overlay_pb_star_build(ui, lv_screen_active());
 #endif
                 } else {
                     /* 仅拨盘浮层：不构建菜单页，只把根屏幕设为透明 */
                     ensure_overlay_root(ui);
                 }
             }
-            if (ui->built) {
+    #if ZVP_FEAT_PB_FOCUS
+        zvp_input_set_extra_float(&rt->input, ZVP_FLOAT_SLOT_PB_STAR, false,
+                                  ZVP_PB_STAR_BTN_X, ZVP_PB_STAR_BTN_Y,
+                                  ZVP_PB_STAR_BTN_W, ZVP_PB_STAR_BTN_H);
+#endif
+        if (ui->built) {
                 if (ui->m1_shell) {
                     zvp_ui_set_hidden_if_changed(ui->m1_shell, (!show_menu || ui->workbench_mode));
                 }
@@ -642,6 +657,9 @@ void zvp_ui_sync_overlay(zvp_ui_t *ui)
 #endif
 #if ZVP_FEAT_PB_FOCUS
                 zvp_ui_overlay_pb_focus_sync(ui, show_pb_focus, pb_x, pb_y, pb_w, pb_h);
+                zvp_ui_overlay_pb_star_sync(ui, show_pb_star,
+                                            show_status ? ZVP_PB_STAR_BTN_Y_BELOW_STATUS : ZVP_PB_STAR_BTN_Y,
+                                            &star_st);
 #endif
                 zvp_ui_overlay_status_sync(ui, show_status, rt);
 #if ZVP_FEAT_LUT
@@ -658,6 +676,9 @@ void zvp_ui_sync_overlay(zvp_ui_t *ui)
             } else {
 #if ZVP_FEAT_PB_FOCUS
                 zvp_ui_overlay_pb_focus_sync(ui, show_pb_focus, pb_x, pb_y, pb_w, pb_h);
+                zvp_ui_overlay_pb_star_sync(ui, show_pb_star,
+                                            show_status ? ZVP_PB_STAR_BTN_Y_BELOW_STATUS : ZVP_PB_STAR_BTN_Y,
+                                            &star_st);
 #endif
                 zvp_ui_overlay_status_sync(ui, show_status, rt);
 #if ZVP_FEAT_LUT
@@ -705,6 +726,12 @@ void zvp_ui_sync_overlay(zvp_ui_t *ui)
                                   ZVP_POSE_PICKER_X, ZVP_POSE_PICKER_Y,
                                   ZVP_POSE_PICKER_W, ZVP_POSE_PICKER_H);
 #endif
+#if ZVP_FEAT_PB_FOCUS
+        zvp_input_set_extra_float(&rt->input, ZVP_FLOAT_SLOT_PB_STAR, show_pb_star_btn,
+                                  ZVP_PB_STAR_BTN_X,
+                                  show_status ? ZVP_PB_STAR_BTN_Y_BELOW_STATUS : ZVP_PB_STAR_BTN_Y,
+                                  ZVP_PB_STAR_BTN_W, ZVP_PB_STAR_BTN_H);
+#endif
         zvp_bridge_set_overlay_visible(&rt->bridge, true);
         s_was_overlay = true;
     } else {
@@ -737,6 +764,11 @@ void zvp_ui_sync_overlay(zvp_ui_t *ui)
                                   ZVP_POSE_PICKER_X, ZVP_POSE_PICKER_Y,
                                   ZVP_POSE_PICKER_W, ZVP_POSE_PICKER_H);
 #endif
+#if ZVP_FEAT_PB_FOCUS
+        zvp_input_set_extra_float(&rt->input, ZVP_FLOAT_SLOT_PB_STAR, false,
+                                  ZVP_PB_STAR_BTN_X, ZVP_PB_STAR_BTN_Y,
+                                  ZVP_PB_STAR_BTN_W, ZVP_PB_STAR_BTN_H);
+#endif
         if (ui->built) {
             if (ui->m1_shell) {
                 lv_obj_add_flag(ui->m1_shell, LV_OBJ_FLAG_HIDDEN);
@@ -752,6 +784,7 @@ void zvp_ui_sync_overlay(zvp_ui_t *ui)
 #endif
 #if ZVP_FEAT_PB_FOCUS
             zvp_ui_overlay_pb_focus_sync(ui, false, 0, 0, 0, 0);
+            zvp_ui_overlay_pb_star_sync(ui, false, ZVP_PB_STAR_BTN_Y, NULL);
 #endif
             zvp_ui_overlay_status_sync(ui, false, rt);
 #if ZVP_FEAT_LUT
@@ -765,6 +798,7 @@ void zvp_ui_sync_overlay(zvp_ui_t *ui)
         } else {
 #if ZVP_FEAT_PB_FOCUS
             zvp_ui_overlay_pb_focus_sync(ui, false, 0, 0, 0, 0);
+            zvp_ui_overlay_pb_star_sync(ui, false, ZVP_PB_STAR_BTN_Y, NULL);
 #endif
             zvp_ui_overlay_status_sync(ui, false, rt);
 #if ZVP_FEAT_LUT
@@ -957,6 +991,11 @@ void zvp_ui_reset_state(zvp_ui_t *ui)
         zvp_ui_page_t def_page = default_vis_page();
         ui->workbench_mode = false;
         ui->active_page = def_page;
+#if ZVP_FEAT_PB_FOCUS
+        zvp_input_set_extra_float(&rt->input, ZVP_FLOAT_SLOT_PB_STAR, false,
+                                  ZVP_PB_STAR_BTN_X, ZVP_PB_STAR_BTN_Y,
+                                  ZVP_PB_STAR_BTN_W, ZVP_PB_STAR_BTN_H);
+#endif
         if (ui->built) {
             zvp_ui_switch_page(ui, def_page);
             zvp_ui_shell_focus_active_tab(ui);

@@ -25,6 +25,8 @@ extern bool zvp_runtime_is_bypassed(void);
 extern void zvp_pb_focus_note_open(const char *path);
 extern void zvp_pb_focus_note_open_ex(const char *path, int mode);
 extern void zvp_pb_focus_note_remove(const char *path);
+extern void zvp_pb_star_note_open_ex(const char *path, int mode);
+extern void zvp_pb_star_note_remove(const char *path);
 #endif
 extern void zvp_hal_fsys_io_lock(void);
 extern void zvp_hal_fsys_io_unlock(void);
@@ -513,6 +515,7 @@ int Fsys_Open(const char *path, int *out_fh, int mode)
     if (rc == 0) {
 #if ZVP_FEAT_PB_FOCUS
         zvp_pb_focus_note_open_ex(path, mode);
+        zvp_pb_star_note_open_ex(path, mode);
 #endif
 #if defined(ZVP_FEAT_DOUBLE_EXP) && ZVP_FEAT_DOUBLE_EXP
         /* 仅零阻塞原子记录写模式打开的 DCIM 目录 JPG 路径，重活交给后台线程 */
@@ -550,6 +553,7 @@ int Fsys_Remove(const char *path)
     }
 #if ZVP_FEAT_PB_FOCUS
     zvp_pb_focus_note_remove(path);
+    zvp_pb_star_note_remove(path);
 #endif
     zvp_hal_fsys_io_lock();
     int rc = fn(path);

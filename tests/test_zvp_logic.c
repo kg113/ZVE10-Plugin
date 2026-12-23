@@ -46,6 +46,7 @@
 #endif
 #if ZVP_FEAT_PB_FOCUS
 #include "zvp_pb_focus.h"
+#include "zvp_pb_star.h"
 #endif
 #if ZVP_FEAT_FILTER_LOG
 #include "zvp_filter_log.h"
@@ -12097,6 +12098,81 @@ int main(void)
         /* 复位回到默认待机 */
         assert(zvp_share_full_reset(&sh) == 0 && sh.state == ZVP_SHARE_OFF);
         assert(sh.cfg.wifi_mode == ZVP_SHARE_WIFI_AP && sh.ls_peer_count == 0u);
+    }
+#endif
+#if ZVP_FEAT_PB_FOCUS
+    /* 回放一键收藏星标：路径解析（JPG / RAW / RAW+JPG / HIF / 视频缩略图 / 视频原片）与长按状态机 */
+    {
+        zvp_pb_star_item_t it;
+        assert(zvp_pb_star_resolve_path("B:/DCIM/108MSDCF/DSC00192.JPG", 0, &it));
+        assert(it.kind == ZVP_PB_STAR_MEDIA_PHOTO && it.drive == 'B');
+        assert(strcmp(it.stem, "DSC00192") == 0);
+        assert(strcmp(it.dst_dir, "B:/STARED") == 0);
+        assert(strcmp(it.src_primary, "B:/DCIM/108MSDCF/DSC00192.JPG") == 0);
+        assert(strcmp(it.dst_primary, "B:/STARED/DSC00192.JPG") == 0);
+        assert(strcmp(it.src_raw, "B:/DCIM/108MSDCF/DSC00192.ARW") == 0);
+        assert(strcmp(it.dst_raw, "B:/STARED/DSC00192.ARW") == 0);
+
+        /* RAW-only / 小写反斜杠路径 */
+        assert(zvp_pb_star_resolve_path("b:\\dcim\\10061204\\dsc05695.arw", 1, &it));
+        assert(it.kind == ZVP_PB_STAR_MEDIA_PHOTO && it.drive == 'B');
+        assert(strcmp(it.src_primary, "B:/dcim/10061204/dsc05695.JPG") == 0);
+        assert(strcmp(it.src_raw, "B:/dcim/10061204/dsc05695.ARW") == 0);
+        assert(strcmp(it.dst_raw, "B:/STARED/dsc05695.ARW") == 0);
+
+        /* HIF */
+        assert(zvp_pb_star_resolve_path("B:/DCIM/100MSDCF/DSC00001.HIF", 0, &it));
+        assert(it.kind == ZVP_PB_STAR_MEDIA_PHOTO);
+        assert(strcmp(it.src_primary, "B:/DCIM/100MSDCF/DSC00001.HIF") == 0);
+        assert(strcmp(it.dst_primary, "B:/STARED/DSC00001.HIF") == 0);
+
+        /* 视频缩略图 -> CLIP/<stem>.MP4 */
+        assert(zvp_pb_star_resolve_path("B:/PRIVATE/M4ROOT/THMBNL/C0001T01.JPG", 0, &it));
+        assert(it.kind == ZVP_PB_STAR_MEDIA_VIDEO);
+        assert(strcmp(it.stem, "C0001") == 0);
+        assert(strcmp(it.src_primary, "B:/PRIVATE/M4ROOT/CLIP/C0001.MP4") == 0);
+        assert(strcmp(it.dst_primary, "B:/STARED/C0001.MP4") == 0);
+        assert(it.src_raw[0] == '\0' && it.dst_raw[0] == '\0');
+
+        /* 直开视频原片 */
+        assert(zvp_pb_star_resolve_path("B:/PRIVATE/M4ROOT/CLIP/C0042.mp4", 0, &it));
+        assert(it.kind == ZVP_PB_STAR_MEDIA_VIDEO);
+        assert(strcmp(it.src_primary, "B:/PRIVATE/M4ROOT/CLIP/C0042.MP4") == 0);
+        assert(strcmp(it.dst_primary, "B:/STARED/C0042.MP4") == 0);
+
+        /* 拒绝：写模式、STARED 自身、非媒体文件 */
+        assert(!zvp_pb_star_resolve_path("B:/DCIM/108MSDCF/DSC00192.JPG", 6, &it));
+        assert(!zvp_pb_star_resolve_path("B:/STARED/DSC00192.JPG", 0, &it));
+        assert(!zvp_pb_star_resolve_path("B:/AVF_INFO/AVIN0001.INT", 0, &it));
+        assert(!zvp_pb_star_resolve_path("/tmp/foo.jpg", 0, &it));
+
+        /* 中央键 0.5s 长按状态机 */
+        zvp_pb_star_hold_t h = { 0u, 0u, false };
+        assert(zvp_pb_star_hold_event(&h, ZVP_EV_ENTER_PRESS, 1000u) == ZVP_CENTER_PASS);
+
+        /* 短按 < 500ms -> 原样回放 */
+        zvp_pb_star_hold_set_ready(&h, true);
+        assert(zvp_pb_star_hold_event(&h, ZVP_EV_ENTER_PRESS, 1000u) == ZVP_CENTER_CONSUME);
+        assert(zvp_pb_star_hold_pending(&h));
+        assert(!zvp_pb_star_hold_tick(&h, 1499u));
+        assert(zvp_pb_star_hold_event(&h, ZVP_EV_ENTER_RELEASE, 1250u) == ZVP_CENTER_REPLAY);
+        assert(!zvp_pb_star_hold_pending(&h));
+
+        /* 长按 >= 500ms 由 tick 触发一次，松手吞掉 */
+        assert(zvp_pb_star_hold_event(&h, ZVP_EV_ENTER_PRESS, 2000u) == ZVP_CENTER_CONSUME);
+        assert(zvp_pb_star_hold_tick(&h, 2500u));
+        assert(!zvp_pb_star_hold_tick(&h, 2600u));
+        assert(zvp_pb_star_hold_event(&h, ZVP_EV_ENTER_RELEASE, 2650u) == ZVP_CENTER_CONSUME);
+
+        /* 松手刚好 >= 500ms -> OPEN */
+        assert(zvp_pb_star_hold_event(&h, ZVP_EV_ENTER_PRESS, 3000u) == ZVP_CENTER_CONSUME);
+        assert(zvp_pb_star_hold_event(&h, ZVP_EV_ENTER_RELEASE, 3550u) == ZVP_CENTER_OPEN);
+
+        /* 中途被打断 -> 取消不误触 */
+        assert(zvp_pb_star_hold_event(&h, ZVP_EV_ENTER_PRESS, 4000u) == ZVP_CENTER_CONSUME);
+        zvp_pb_star_hold_set_ready(&h, false);
+        assert(!zvp_pb_star_hold_tick(&h, 4600u));
+        assert(zvp_pb_star_hold_event(&h, ZVP_EV_ENTER_RELEASE, 4700u) == ZVP_CENTER_CONSUME);
     }
 #endif
     printf("[通过] zvp 全部核心逻辑单元测试通过！\n");

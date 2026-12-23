@@ -5,6 +5,7 @@
 #include "zvp_capture_probe.h"
 #if ZVP_FEAT_PB_FOCUS
 #include "zvp_pb_focus.h"
+#include "zvp_pb_star.h"
 #endif
 #if ZVP_ENABLE_RAW14_PATCH
 #include "zvp_raw14_patch.h"
@@ -2709,7 +2710,11 @@ static void runtime_on_animate_at(uint64_t now)
 
 #if ZVP_FEAT_PB_FOCUS
     /* 回放对焦框：轮询回放状态，解析当前显示 JPEG 的 Sony MakerNote 对焦点 */
-    if (zvp_pb_focus_tick(now)) {
+    bool pb_changed = zvp_pb_focus_tick(now);
+    if (zvp_pb_star_tick(now)) {
+        pb_changed = true;
+    }
+    if (pb_changed) {
         zvp_ui_sync_overlay(&g_rt.ui);
     }
 #endif
@@ -2793,7 +2798,7 @@ static void runtime_on_animate_at(uint64_t now)
     bool safety_toast_active = false;
 #endif
 #if ZVP_FEAT_PB_FOCUS
-    bool pbf_active = zvp_pb_focus_is_active();
+    bool pbf_active = zvp_pb_focus_is_active() || zvp_pb_star_is_active();
 #else
     bool pbf_active = false;
 #endif
@@ -4168,11 +4173,31 @@ void *_ZN12InputService11createEventEmh(void *self, unsigned long ev_id, unsigne
     static long center_press_tid;
     uint32_t event = (uint32_t)ev_id;
     uint32_t base = event & 0xfffffff0u;
-#if ZVP_FEAT_ZOOM_LEVER
+#if ZVP_FEAT_ZOOM_LEVER || ZVP_FEAT_PB_FOCUS
     if (g_rt.plugin_active && base == ZVP_KEY_ENTER && flag == 4u) {
         if (__atomic_load_n(&replay_tid, __ATOMIC_ACQUIRE) == tid)
             return real_fn ? real_fn(self, ev_id, flag) : NULL;
         uint64_t now = zvp_monotonic_ms();
+#if ZVP_FEAT_PB_FOCUS
+        zvp_center_action_t sact = zvp_pb_star_center_event(event, now);
+        if (sact == ZVP_CENTER_OPEN) {
+            zvp_pb_star_request_toggle("center_hold");
+            return NULL;
+        }
+        if (sact == ZVP_CENTER_CONSUME) {
+            if (event == ZVP_EV_ENTER_PRESS && zvp_pb_star_center_pending())
+                __atomic_store_n(&center_press_tid, tid, __ATOMIC_RELEASE);
+            return NULL;
+        }
+        if (sact == ZVP_CENTER_REPLAY) {
+            if (!self || tid != __atomic_load_n(&center_press_tid, __ATOMIC_ACQUIRE)) return NULL;
+            __atomic_store_n(&replay_tid, tid, __ATOMIC_RELEASE);
+            zvp_bridge_replay_center_press();
+            __atomic_store_n(&replay_tid, 0L, __ATOMIC_RELEASE);
+            return real_fn ? real_fn(self, ev_id, flag) : NULL;
+        }
+#endif
+#if ZVP_FEAT_ZOOM_LEVER
         zvp_center_action_t action = zvp_input_center_event(&g_rt.input, event, now);
         if (action == ZVP_CENTER_OPEN) {
             (void)zvp_mode_dial_queue_push(&g_rt.mode_dial_events, ZVP_DIAL_EV_OPEN_WHEEL, now);
@@ -4192,7 +4217,15 @@ void *_ZN12InputService11createEventEmh(void *self, unsigned long ev_id, unsigne
             __atomic_store_n(&replay_tid, 0L, __ATOMIC_RELEASE);
             return real_fn ? real_fn(self, ev_id, flag) : NULL;
         }
+#endif
     }
+#endif
+#if ZVP_FEAT_PB_FOCUS
+    if (g_rt.plugin_active && (base == ZVP_KEY_MENU || is_shutter_event_id(ev_id) ||
+                               is_power_event_id(ev_id)) && zvp_pb_star_center_pending())
+        zvp_pb_star_set_center_ready(false);
+#endif
+#if ZVP_FEAT_ZOOM_LEVER
     if (g_rt.plugin_active && zvp_input_owns_wheel(&g_rt.input, base)) {
         if (flag == 4u && !take_wheel_echo(tid, event)) {
             enqueue_wheel_pulse(event, 0, INPUT_CREATE, zvp_monotonic_ms());
@@ -4208,8 +4241,10 @@ void *_ZN12InputService11createEventEmh(void *self, unsigned long ev_id, unsigne
                                is_power_event_id(ev_id)) && zvp_input_center_pending(&g_rt.input))
         zvp_input_set_center_ready(&g_rt.input, false);
 #else
+#if !ZVP_FEAT_PB_FOCUS
     (void)replay_tid;
     (void)center_press_tid;
+#endif
     (void)enqueue_mode_dial_actions;
     (void)enqueue_wheel_pulse;
 #endif

@@ -444,8 +444,9 @@ typedef struct zvp_input_state {
     bool mini_touch_active;
     bool mini_suppress_release;
 
-    /* 额外的取景悬浮热区（0=调色盘 1=调色盘选择 2=对焦/双曝/胶片HUD 3=预留 4=姿势顶栏 5=姿势底栏 6=姿势多预览图库窗） */
-#define ZVP_INPUT_MAX_EXTRA_FLOATS 7u
+    /* 额外的取景悬浮热区（0=调色盘 1=调色盘选择 2=对焦/双曝/胶片HUD 3=预留 4=姿势顶栏 5=姿势底栏 6=姿势多预览图库窗 7=回放星标） */
+#define ZVP_INPUT_MAX_EXTRA_FLOATS 8u
+#define ZVP_FLOAT_SLOT_PB_STAR     7u
     struct {
         bool visible;
         int16_t x;

@@ -673,6 +673,187 @@ int zvp_hal_write_sd_file(const char *dir, const char *path, const void *buf, si
     return err;
 }
 
+int zvp_hal_copy_sd_file(const char *dir, const char *src_path, const char *dst_path,
+                         zvp_hal_copy_progress_cb_t prog_cb, void *user_data)
+{
+    if (!src_path || !src_path[0] || !dst_path || !dst_path[0]) {
+        return -EINVAL;
+    }
+    if (zvp_runtime_is_power_quiescing()) {
+        return -ESHUTDOWN;
+    }
+    const size_t k_chunk = 65536u;
+    uint8_t *buf = (uint8_t *)malloc(k_chunk);
+    if (!buf) {
+        return -ENOMEM;
+    }
+
+    if (is_fsys_drive_path(src_path) || is_fsys_drive_path(dst_path)) {
+        resolve_fsys_syms();
+        if (!s_fsys_open || !s_fsys_read || !s_fsys_write || !s_fsys_close) {
+            free(buf);
+            return -ENOSYS;
+        }
+        int sfh = -1;
+        int dfh = -1;
+        uint64_t total_bytes = 0u;
+        zvp_hal_fsys_io_lock();
+        int rc = s_fsys_open(src_path, &sfh, 0);
+        if (rc != 0 || sfh < 0) {
+            zvp_hal_fsys_io_unlock();
+            free(buf);
+            return rc ? rc : -ENOENT;
+        }
+        if (s_fsys_seek) {
+            int64_t end_pos = 0;
+            int64_t pos0 = 0;
+            if (s_fsys_seek(sfh, 0, 2, &end_pos) == 0 && end_pos > 0) {
+                total_bytes = (uint64_t)end_pos;
+            }
+            (void)s_fsys_seek(sfh, 0, 0, &pos0);
+        }
+        if (dir && dir[0] && s_fsys_mkdir) {
+            (void)s_fsys_mkdir(dir);
+        }
+        /* PrFILE2 Fsys_Open(mode=6) does not truncate existing files: remove first */
+        if (s_fsys_remove) {
+            (void)s_fsys_remove(dst_path);
+        }
+        rc = s_fsys_open(dst_path, &dfh, 6);
+        if (rc != 0 || dfh < 0) {
+            (void)s_fsys_close(sfh);
+            zvp_hal_fsys_io_unlock();
+            free(buf);
+            return rc ? rc : -EIO;
+        }
+        zvp_hal_fsys_io_unlock();
+
+        uint64_t done = 0u;
+        int err = 0;
+        for (;;) {
+            if (zvp_runtime_is_power_quiescing()) {
+                err = -ESHUTDOWN;
+                break;
+            }
+            zvp_hal_fsys_io_lock();
+            int rd = s_fsys_read(sfh, buf, (uint32_t)k_chunk);
+            zvp_hal_fsys_io_unlock();
+            if (rd < 0) {
+                err = rd;
+                break;
+            }
+            if (rd == 0) {
+                break;
+            }
+            int written = 0;
+            while (written < rd) {
+                zvp_hal_fsys_io_lock();
+                int wr = s_fsys_write(dfh, buf + written, (uint32_t)(rd - written));
+                zvp_hal_fsys_io_unlock();
+                if (wr <= 0) {
+                    err = (wr < 0) ? wr : -EIO;
+                    break;
+                }
+                written += wr;
+            }
+            if (err != 0) {
+                break;
+            }
+            done += (uint64_t)rd;
+            if (prog_cb) {
+                prog_cb(done, total_bytes, user_data);
+            }
+        }
+
+        zvp_hal_fsys_io_lock();
+        int crc = s_fsys_close(dfh);
+        (void)s_fsys_close(sfh);
+        if (err == 0 && crc != 0) {
+            err = crc;
+        }
+        if (err != 0 && s_fsys_remove) {
+            (void)s_fsys_remove(dst_path);
+        }
+        zvp_hal_fsys_io_unlock();
+        free(buf);
+        return err;
+    }
+
+    int sfd = open(src_path, O_RDONLY);
+    if (sfd < 0) {
+        int e = -(errno > 0 ? errno : ENOENT);
+        free(buf);
+        return e;
+    }
+    struct stat st;
+    uint64_t total_bytes = (fstat(sfd, &st) == 0 && st.st_size > 0) ? (uint64_t)st.st_size : 0u;
+    if (dir && dir[0]) {
+        if (mkdir(dir, 0755) != 0 && errno != EEXIST) {
+            int e = -(errno > 0 ? errno : EIO);
+            close(sfd);
+            free(buf);
+            return e;
+        }
+    }
+    int dfd = open(dst_path, O_WRONLY | O_CREAT | O_TRUNC, 0644);
+    if (dfd < 0) {
+        int e = -(errno > 0 ? errno : EIO);
+        close(sfd);
+        free(buf);
+        return e;
+    }
+    uint64_t done = 0u;
+    int err = 0;
+    for (;;) {
+        if (zvp_runtime_is_power_quiescing()) {
+            err = -ESHUTDOWN;
+            break;
+        }
+        ssize_t rd = read(sfd, buf, k_chunk);
+        if (rd < 0) {
+            if (errno == EINTR) continue;
+            err = -(errno > 0 ? errno : EIO);
+            break;
+        }
+        if (rd == 0) {
+            break;
+        }
+        ssize_t written = 0;
+        while (written < rd) {
+            ssize_t wr = write(dfd, buf + written, (size_t)(rd - written));
+            if (wr < 0) {
+                if (errno == EINTR) continue;
+                err = -(errno > 0 ? errno : EIO);
+                break;
+            }
+            if (wr == 0) {
+                err = -EIO;
+                break;
+            }
+            written += wr;
+        }
+        if (err != 0) {
+            break;
+        }
+        done += (uint64_t)rd;
+        if (prog_cb) {
+            prog_cb(done, total_bytes, user_data);
+        }
+    }
+    if (err == 0 && fsync(dfd) != 0) {
+        err = -(errno > 0 ? errno : EIO);
+    }
+    if (close(dfd) != 0 && err == 0) {
+        err = -(errno > 0 ? errno : EIO);
+    }
+    close(sfd);
+    if (err != 0) {
+        (void)unlink(dst_path);
+    }
+    free(buf);
+    return err;
+}
+
 static int fsys_write_buf(int fh, const void *buf, size_t len)
 {
     size_t done = 0u;
