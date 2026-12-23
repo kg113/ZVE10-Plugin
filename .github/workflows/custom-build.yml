@@ -28,15 +28,15 @@ on:
       feat_lut:
         description: "[滤镜] 色彩滤镜引擎与左滑抽屉 (含 V2 56 款内置滤镜)"
         type: boolean
-        default: true
+        default: false
       feat_lut_legacy_v1:
         description: "[滤镜] 内置 V1 旧版 56 款滤镜包 (依赖 LUT，约占 146 KB)"
         type: boolean
-        default: true
+        default: false
       feat_color_cal:
         description: "[显示] 屏幕校色工作台与 Log/HLG 监看还原"
         type: boolean
-        default: true
+        default: false
       feat_native_touch:
         description: "[操控] 原厂 MENU / Fn 面板 / 回放全触控"
         type: boolean
@@ -50,17 +50,17 @@ on:
         type: boolean
         default: false
       feat_pb_focus:
-        description: "[显示] 单张回放自动显示合焦框 (依赖原厂全触控)"
+        description: "[显示] 单张回放自动显示合焦框 + 一键收藏星标到 /STARED/ (依赖原厂全触控)"
         type: boolean
-        default: false
+        default: true
       feat_hires:
         description: "[影像] 4.9K 超采与全幅合并采样高码率录制"
         type: boolean
-        default: false
+        default: true
       feat_safety_shutter:
         description: "[影像] 自定义最低安全快门"
         type: boolean
-        default: false
+        default: true
       feat_focus_bracket:
         description: "[工具] 自动对焦包围"
         type: boolean
@@ -80,11 +80,11 @@ on:
       feat_sound:
         description: "[工具] 自定义快门音与左上角迷你浮窗"
         type: boolean
-        default: false
+        default: true
       feat_zoom_lever:
         description: "[操控] 变焦拨杆 W/T 重映射与虚拟模式拨盘"
         type: boolean
-        default: false
+        default: true
       feat_wifi5g:
         description: "[系统] 中国区 5GHz Wi-Fi 解锁"
         type: boolean
@@ -104,7 +104,7 @@ on:
       feat_rec_lock:
         description: "[影像] 录像自动锁定 AWB/AE 与变焦拨杆手动 AWB 锁定"
         type: boolean
-        default: false
+        default: true
       feat_craw:
         description: "[影像/实验] HD 30P 硬件 cRAW USB 外录 (仅限 USB 电脑遥控，禁用 SD 卡)"
         type: boolean
