@@ -2554,6 +2554,7 @@ unsigned long _ZN5MprIf8RecStartEPNS_14RecTargetParamEm(void *self, const uint32
  * 均未被 libObj 调用。本版补充录制生命周期相关 MprIf 方法钩子 + EnterRec 调用者 RA
  * + 停止后自动扫描 M4ROOT/CLIP 新增片段, 判定是否进入另一条 CacheRec 管线。
  * ========================================================================== */
+#if defined(ZVP_FEAT_VIDEO_META) && ZVP_FEAT_VIDEO_META
 #include "hal/zvp_hal.h"
 #include "zvp_video_meta.h"
 #include <pthread.h>
@@ -2602,6 +2603,9 @@ void zvp_p6_on_enterrec(void)
     }
     (void)pthread_detach(th);
 }
+#else
+void zvp_p6_on_enterrec(void) {}
+#endif
 
 static volatile uint32_t g_p6_other_calls;
 

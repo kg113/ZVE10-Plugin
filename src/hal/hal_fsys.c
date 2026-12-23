@@ -795,8 +795,10 @@ int zvp_hal_copy_sd_file(const char *dir, const char *src_path, const char *dst_
         free(buf);
         return e;
     }
-    struct stat st;
-    uint64_t total_bytes = (fstat(sfd, &st) == 0 && st.st_size > 0) ? (uint64_t)st.st_size : 0u;
+    /* lseek, not fstat: Ubuntu time64 arm toolchain binds fstat to __fstat64_time64@GLIBC_2.34 */
+    off_t end_off = lseek(sfd, 0, SEEK_END);
+    uint64_t total_bytes = (end_off > 0) ? (uint64_t)end_off : 0u;
+    (void)lseek(sfd, 0, SEEK_SET);
     if (dir && dir[0]) {
         if (mkdir(dir, 0755) != 0 && errno != EEXIST) {
             int e = -(errno > 0 ? errno : EIO);
