@@ -446,7 +446,7 @@ void zvp_hires_init(zvp_hires_ctx_t *ctx, const zvp_hires_platform_ops_t *ops)
     ctx->last_err = ZVP_HIRES_ERR_NONE;
     ctx->last_err_site = -1;
     snprintf(ctx->status_msg, sizeof(ctx->status_msg), "%s",
-             ZVP_TR("未开启 · 保持原厂状态", "Off · Stock", "Tắt · Gốc", "切 · 純正設定を維持", "ปิด · ใช้ค่าเดิม", "Mati · Bawaan", "未開啟 · 保持原廠狀態"));
+             ZVP_TR("未开启 · 保持原厂状态", "Off · Stock", "Tắt · Gốc", "切 · 純正設定を維持", "ปิด · ใช้ค่าเดิม", "Mati · Bawaan", "未開 · 保持原廠"));
     ctx->initialized = true;
     __atomic_store_n(&s_active_hires_ctx, ctx, __ATOMIC_RELEASE);
     if (ctx->ops.find_module_base && ctx->ops.read_mem && ctx->ops.write_mem) {
@@ -549,7 +549,7 @@ static void hires_format_status(zvp_hires_ctx_t *ctx, zvp_hires_mode_t mode)
 {
     if (mode == ZVP_HIRES_MODE_OFF) {
         snprintf(ctx->status_msg, sizeof(ctx->status_msg),
-                 ZVP_TR("已关闭 · 已恢复原厂参数", "Off · Stock restored", "Tắt · Khôi phục gốc", "切 · 純正パラメータ復元済", "ปิด · คืนค่าเดิมแล้ว", "Mati · Bawaan pulih", "已關閉 · 已恢復原廠引數"));
+                 ZVP_TR("已关闭 · 已恢复原厂参数", "Off · Stock restored", "Tắt · Khôi phục gốc", "切 · 純正パラメータ復元済", "ปิด · คืนค่าเดิมแล้ว", "Mati · Bawaan pulih", "熄咗 · 還原咗原廠"));
         return;
     }
     hires_mode_desc_t d;
@@ -559,13 +559,13 @@ static void hires_format_status(zvp_hires_ctx_t *ctx, zvp_hires_mode_t mode)
     static const char *const k_rate_s[4] = { "50M", "100M", "150M", "200M" };
     if (!d.is_hd && d.is_4k_out) {
         snprintf(ctx->status_msg, sizeof(ctx->status_msg),
-                 ZVP_TR("已开启 4K 8bit 420 150M (5/%u)", "Active 4K 8bit 420 150M (5/%u)", "Bật 4K 8b 420 150M (5/%u)", "有効 4K 8bit 420 150M (5/%u)", "เปิด 4K 8bit 420 150M (5/%u)", "Aktif 4K 8bit 420 150M (5/%u)", "已開啟 4K 8bit 420 150M (5/%u)"),
+                 ZVP_TR("已开启 4K 8bit 420 150M (5/%u)", "Active 4K 8bit 420 150M (5/%u)", "Bật 4K 8b 420 150M (5/%u)", "有効 4K 8bit 420 150M (5/%u)", "เปิด 4K 8bit 420 150M (5/%u)", "Aktif 4K 8bit 420 150M (5/%u)", "開咗 4K 8bit 420 150M (5/%u)"),
                  (unsigned)ZVP_HIRES_SITE_COUNT);
         return;
     }
     const char *tag = d.is_hd ? "HD" : "1080p";
     snprintf(ctx->status_msg, sizeof(ctx->status_msg),
-             ZVP_TR("已开启 %s %ubit %s %s", "Active %s %ubit %s %s", "Bật %s %ub %s %s", "有効 %s %ubit %s %s", "เปิด %s %ubit %s %s", "Aktif %s %ubit %s %s", "已開啟 %s %ubit %s %s"),
+             ZVP_TR("已开启 %s %ubit %s %s", "Active %s %ubit %s %s", "Bật %s %ub %s %s", "有効 %s %ubit %s %s", "เปิด %s %ubit %s %s", "Aktif %s %ubit %s %s", "開咗 %s %ubit %s %s"),
              tag,
              d.is_10b ? 10u : 8u,
              d.is_422 ? "422" : "420",

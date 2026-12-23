@@ -859,13 +859,13 @@ static void display_build(zvp_ui_t *ui, lv_obj_t *page)
         zvp_ui_style_m1_card(s_disp.card_pbfocus, false);
         lv_obj_add_event_cb(s_disp.card_pbfocus, on_card_pbfocus_clicked, LV_EVENT_CLICKED, NULL);
         lv_obj_t *lt_pbf = zvp_ui_make_label(s_disp.card_pbfocus,
-                                             ZVP_TR("回放对焦框", "PB Focus Box", "Khung AF", "再生AF枠", "กรอบ AF", "Kotak AF PB", "重播對焦框"),
+                                             ZVP_TR("回放对焦框", "PB Focus Box", "Khung AF", "再生AF枠", "กรอบ AF", "Kotak AF PB", "睇相對焦框"),
                                              &zvp_font_zh20, ZVP_COLOR_WHITE);
         lv_obj_set_pos(lt_pbf, 14, 16);
         s_disp.badge_pbfocus = zvp_ui_make_m1_badge(s_disp.card_pbfocus, &s_disp.lbl_pbfocus_badge);
         lv_obj_set_pos(s_disp.badge_pbfocus, 14, 56);
         lv_obj_t *pbf_sub = zvp_ui_make_label(s_disp.card_pbfocus,
-                                              ZVP_TR("回放标记合焦点", "Mark focus point", "Hiện điểm nét", "再生時に合焦点を表示", "แสดงจุดโฟกัสตอนดูภาพ", "Tandai titik fokus", "重播標記合焦點"),
+                                              ZVP_TR("回放标记合焦点", "Mark focus point", "Hiện điểm nét", "再生時に合焦点を表示", "แสดงจุดโฟกัสตอนดูภาพ", "Tandai titik fokus", "睇相顯示合焦框 + 精選"),
                                               &zvp_font_zh18, ZVP_COLOR_TEXT_DIS);
         lv_obj_set_pos(pbf_sub, 14, bot_h - 40);
         s_disp.bot_cards[s_disp.bot_cnt++] = s_disp.card_pbfocus;
@@ -1256,8 +1256,8 @@ static void display_refresh(zvp_ui_t *ui, const zvp_runtime_t *rt)
 #if ZVP_FEAT_PB_FOCUS
         zvp_ui_set_m1_card_active(s_disp.card_pbfocus, rt->pb_focus_enabled);
         zvp_ui_set_m1_badge(s_disp.badge_pbfocus, s_disp.lbl_pbfocus_badge,
-                            rt->pb_focus_enabled ? ZVP_TR("已开启", "ON", "Bật", "有効", "เปิด", "ON", "已開啟")
-                                                 : ZVP_TR("已关闭", "OFF", "Tắt", "無効", "ปิด", "OFF", "已關閉"),
+                            rt->pb_focus_enabled ? ZVP_TR("已开启", "ON", "Bật", "有効", "เปิด", "ON", "開咗")
+                                                 : ZVP_TR("已关闭", "OFF", "Tắt", "無効", "ปิด", "OFF", "熄咗"),
                             rt->pb_focus_enabled ? ZVP_UI_TONE_GREEN : ZVP_UI_TONE_NEUTRAL);
 #endif
     }

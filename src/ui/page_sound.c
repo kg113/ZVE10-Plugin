@@ -514,7 +514,7 @@ static void tools_build(zvp_ui_t *ui, lv_obj_t *page)
     lv_obj_set_style_bg_color(s_tools.card_sound, ZVP_COLOR_M1_CARD, 0);
 
     lv_obj_t *lt_snd = zvp_ui_make_label(s_tools.card_sound,
-                                         ZVP_TR("自定义快门音", "Custom Shutter Sound", "Âm thanh màn trập", "カスタムシャッター音", "เสียงชัตเตอร์กำหนดเอง", "Suara Rana Kustom", "自訂快門音"),
+                                         ZVP_TR("自定义快门音", "Custom Shutter Sound", "Âm thanh màn trập", "カスタムシャッター音", "เสียงชัตเตอร์กำหนดเอง", "Suara Rana Kustom", "自訂快門聲"),
                                          ZVP_FEAT_FILE_SHARE ? &zvp_font_zh20 : &zvp_font_zh24, ZVP_COLOR_WHITE);
     lv_obj_set_pos(lt_snd, ZVP_FEAT_FILE_SHARE ? 12 : 16, ZVP_FEAT_FILE_SHARE ? 15 : 10);
     lv_obj_set_width(lt_snd, ZVP_FEAT_FILE_SHARE ? 196 : 310);
@@ -525,7 +525,7 @@ static void tools_build(zvp_ui_t *ui, lv_obj_t *page)
     lv_obj_set_size(s_tools.btn_snd_enable, ZVP_FEAT_FILE_SHARE ? 84 : 122, 34);
     zvp_ui_style_m1_mini_btn(s_tools.btn_snd_enable, ZVP_UI_TONE_NEUTRAL);
     lv_obj_add_event_cb(s_tools.btn_snd_enable, on_snd_enable_clicked, LV_EVENT_CLICKED, NULL);
-    s_tools.lbl_snd_enable = zvp_ui_make_label(s_tools.btn_snd_enable, ZVP_TR("已关闭", "OFF", "Tắt", "無効", "ปิด", "OFF", "已關閉"),
+    s_tools.lbl_snd_enable = zvp_ui_make_label(s_tools.btn_snd_enable, ZVP_TR("已关闭", "OFF", "Tắt", "無効", "ปิด", "OFF", "熄咗"),
                                                &zvp_font_zh18, ZVP_COLOR_WHITE);
     lv_obj_center(s_tools.lbl_snd_enable);
 
@@ -534,7 +534,7 @@ static void tools_build(zvp_ui_t *ui, lv_obj_t *page)
     lv_obj_set_size(s_tools.btn_mini_enable, ZVP_FEAT_FILE_SHARE ? 88 : 122, 34);
     zvp_ui_style_m1_mini_btn(s_tools.btn_mini_enable, ZVP_UI_TONE_NEUTRAL);
     lv_obj_add_event_cb(s_tools.btn_mini_enable, on_mini_enable_clicked, LV_EVENT_CLICKED, NULL);
-    s_tools.lbl_mini_enable = zvp_ui_make_label(s_tools.btn_mini_enable, ZVP_TR("浮窗: 关", "Mini: OFF", "Mini: Tắt", "ミニ: 切", "มินิ: ปิด", "Mini: OFF", "浮窗: 關"),
+    s_tools.lbl_mini_enable = zvp_ui_make_label(s_tools.btn_mini_enable, ZVP_TR("浮窗: 关", "Mini: OFF", "Mini: Tắt", "ミニ: 切", "มินิ: ปิด", "Mini: OFF", "浮窗: 熄"),
                                                 &zvp_font_zh18, ZVP_COLOR_WHITE);
     lv_obj_center(s_tools.lbl_mini_enable);
 
@@ -749,14 +749,14 @@ static void tools_refresh(zvp_ui_t *ui, const zvp_runtime_t *rt)
     zvp_ui_set_mini_btn_tone(s_tools.btn_snd_enable,
                              rt->shutter_sound_enabled ? ZVP_UI_TONE_GREEN : ZVP_UI_TONE_NEUTRAL);
     zvp_ui_set_label_if_changed(s_tools.lbl_snd_enable,
-                                rt->shutter_sound_enabled ? ZVP_TR("已开启", "ON", "Bật", "有効", "เปิด", "ON", "已開啟")
-                                                          : ZVP_TR("已关闭", "OFF", "Tắt", "無効", "ปิด", "OFF", "已關閉"));
+                                rt->shutter_sound_enabled ? ZVP_TR("已开启", "ON", "Bật", "有効", "เปิด", "ON", "開咗")
+                                                          : ZVP_TR("已关闭", "OFF", "Tắt", "無効", "ปิด", "OFF", "熄咗"));
 
     zvp_ui_set_mini_btn_tone(s_tools.btn_mini_enable,
                              rt->mini_widget_enabled ? ZVP_UI_TONE_AMBER : ZVP_UI_TONE_NEUTRAL);
     zvp_ui_set_label_if_changed(s_tools.lbl_mini_enable,
                                 rt->mini_widget_enabled ? ZVP_TR("浮窗: 开", "Mini: ON", "Mini: Bật", "ミニ: 入", "มินิ: เปิด", "Mini: ON", "浮窗: 開")
-                                                        : ZVP_TR("浮窗: 关", "Mini: OFF", "Mini: Tắt", "ミニ: 切", "มินิ: ปิด", "Mini: OFF", "浮窗: 關"));
+                                                        : ZVP_TR("浮窗: 关", "Mini: OFF", "Mini: Tắt", "ミニ: 切", "มินิ: ปิด", "Mini: OFF", "浮窗: 熄"));
 
     const char *cur_snd = rt->sound.selected_name[0]
                               ? rt->sound.selected_name
@@ -766,11 +766,11 @@ static void tools_refresh(zvp_ui_t *ui, const zvp_runtime_t *rt)
     char test_buf[128];
     if (rt->sound.last_error != 0) {
         snprintf(test_buf, sizeof(test_buf),
-                 ZVP_TR("转换失败 err=%d (需 16bit PCM WAV)", "Convert err=%d (16b PCM WAV)", "Lỗi %d", "変換失敗 err=%d (16bit PCM WAV必須)", "แปลงพลาด err=%d (ต้องเป็น 16bit PCM WAV)", "Err konversi=%d (16b PCM WAV)", "轉換失敗 err=%d (需 16bit PCM WAV)"),
+                 ZVP_TR("转换失败 err=%d (需 16bit PCM WAV)", "Convert err=%d (16b PCM WAV)", "Lỗi %d", "変換失敗 err=%d (16bit PCM WAV必須)", "แปลงพลาด err=%d (ต้องเป็น 16bit PCM WAV)", "Err konversi=%d (16b PCM WAV)", "轉檔失敗 err=%d (要 16bit PCM WAV)"),
                  (int)rt->sound.last_error);
     } else if (rt->sound.play_count > 0u) {
         snprintf(test_buf, sizeof(test_buf),
-                 ZVP_TR("已播放 %u 次 (%uB F0) · %s", "Played %ux (%uB) · %s", "Phát %u (%uB) · %s", "再生 %u 回 (%uB F0) · %s", "เล่นแล้ว %u ครั้ง (%uB) · %s", "Diputar %ux (%uB) · %s", "已播放 %u 次 (%uB F0) · %s"),
+                 ZVP_TR("已播放 %u 次 (%uB F0) · %s", "Played %ux (%uB) · %s", "Phát %u (%uB) · %s", "再生 %u 回 (%uB F0) · %s", "เล่นแล้ว %u ครั้ง (%uB) · %s", "Diputar %ux (%uB) · %s", "播咗 %u 次 (%uB F0) · %s"),
                  (unsigned)rt->sound.play_count, (unsigned)rt->sound.last_f0_bytes,
                  rt->sound.last_source_label);
     } else {

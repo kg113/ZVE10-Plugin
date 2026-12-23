@@ -93,7 +93,7 @@ void zvp_ui_overlay_mini_refresh(zvp_ui_t *ui, const zvp_runtime_t *rt)
         if (rt->sound.count > 0u) {
             zvp_ui_set_label_if_changed(s_mini.lbl_mini_name, sname);
         } else {
-            zvp_ui_set_label_if_changed(s_mini.lbl_mini_name, ZVP_TR("无音频", "NoAudio", "Koâm", "音声なし", "ไม่มีเสียง", "TanpaAudio", "無音訊"));
+            zvp_ui_set_label_if_changed(s_mini.lbl_mini_name, ZVP_TR("无音频", "NoAudio", "Koâm", "音声なし", "ไม่มีเสียง", "TanpaAudio", "冇聲檔"));
         }
     }
 }

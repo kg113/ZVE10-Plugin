@@ -92,7 +92,7 @@ void zvp_ui_overlay_pb_star_sync(zvp_ui_t *ui, bool show, int y_pos,
             zvp_ui_set_text_color_if_changed(s_star_lbl, ZVP_COLOR_FOCUS_AMBER);
         } else if (st->starred) {
             (void)snprintf(txt, sizeof(txt), "%s",
-                           ZVP_TR("★ 已标", "★ Starred", "★ Đã chọn", "★ 済", "★ แล้ว", "★ Ditandai", "★ 已標"));
+                           ZVP_TR("★ 已标", "★ Starred", "★ Đã chọn", "★ 済", "★ แล้ว", "★ Ditandai", "★ 已揀"));
             zvp_ui_set_bg_color_if_changed(s_star_btn, ZVP_COLOR_TONE_AMBER_BG);
             zvp_ui_set_border_color_if_changed(s_star_btn, ZVP_COLOR_FOCUS_AMBER);
             zvp_ui_set_text_color_if_changed(s_star_lbl, ZVP_COLOR_FOCUS_AMBER);

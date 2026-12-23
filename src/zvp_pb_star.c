@@ -448,7 +448,7 @@ static void *pb_star_worker_thread(void *arg)
             toast_err = true;
             (void)snprintf(msg, sizeof(msg), "%s",
                            ZVP_TR("未找到源文件", "Source missing", "Thiếu tệp gốc",
-                                  "元ファイルなし", "ไม่พบไฟล์ต้นฉบับ", "Sumber hilang", "未找到來源檔"));
+                                  "元ファイルなし", "ไม่พบไฟล์ต้นฉบับ", "Sumber hilang", "搵唔到原檔"));
             zvp_logf("[pbstar] source missing: prim=%s raw=%s",
                      it.src_primary, it.src_raw[0] ? it.src_raw : "-");
         } else {
@@ -481,7 +481,7 @@ static void *pb_star_worker_thread(void *arg)
                 if (it.kind == ZVP_PB_STAR_MEDIA_VIDEO) {
                     (void)snprintf(msg, sizeof(msg), "%s",
                                    ZVP_TR("★ 已存视频", "★ Saved Video", "★ Đã lưu Video",
-                                          "★ 動画保存", "★ บันทึกวิดีโอ", "★ Video Disimpan", "★ 已存影片"));
+                                          "★ 動画保存", "★ บันทึกวิดีโอ", "★ Video Disimpan", "★ 已存片"));
                 } else if (has_prim && has_raw) {
                     (void)snprintf(msg, sizeof(msg), "%s",
                                    ZVP_TR("★ 已存 JPG+RAW", "★ Saved JPG+RAW", "★ Đã lưu JPG+RAW",
@@ -518,13 +518,13 @@ static void *pb_star_worker_thread(void *arg)
             ok = true;
             (void)snprintf(msg, sizeof(msg), "%s",
                            ZVP_TR("☆ 已取消收藏", "☆ Unstarred", "☆ Đã bỏ sao",
-                                  "☆ お気に入り解除", "☆ ยกเลิกติดดาว", "☆ Bintang Dihapus", "☆ 已取消收藏"));
+                                  "☆ お気に入り解除", "☆ ยกเลิกติดดาว", "☆ Bintang Dihapus", "☆ 已取消精選"));
             zvp_logf("[pbstar] unstarred %s", it.stem);
         } else {
             toast_err = true;
             (void)snprintf(msg, sizeof(msg), "%s",
                            ZVP_TR("取消失败", "Remove failed", "Lỗi xóa",
-                                  "削除失敗", "ลบไม่สำเร็จ", "Gagal hapus", "取消失敗"));
+                                  "削除失敗", "ลบไม่สำเร็จ", "Gagal hapus", "取消唔到"));
             zvp_logf("[pbstar] unstar failed %s rc=(%d,%d)", it.stem, rc1, rc2);
         }
     }

@@ -240,7 +240,7 @@ void zvp_opengate_init(zvp_opengate_ctx_t *ctx, const zvp_opengate_platform_ops_
         ctx->ops = *ops;
     }
     snprintf(ctx->status_msg, sizeof(ctx->status_msg), "%s",
-             ZVP_TR("Mode 10 合并采样已就绪 (默认关闭)", "Mode 10 Binning Ready (OFF)", "Gộp 3x3 sẵn sàng (tắt)", "Mode 10 ビニング待機 (既定オフ)", "Mode 10 Binning พร้อม (ปิด)", "Binning Mode 10 Siap (OFF)", "Mode 10 合併取樣已就緒 (預設關閉)"));
+             ZVP_TR("Mode 10 合并采样已就绪 (默认关闭)", "Mode 10 Binning Ready (OFF)", "Gộp 3x3 sẵn sàng (tắt)", "Mode 10 ビニング待機 (既定オフ)", "Mode 10 Binning พร้อม (ปิด)", "Binning Mode 10 Siap (OFF)", "Mode 10 合併取樣就緒 (預設熄)"));
 }
 
 int zvp_opengate_set_mode(zvp_opengate_ctx_t *ctx, zvp_opengate_mode_t mode)
@@ -323,15 +323,15 @@ int zvp_opengate_set_mode(zvp_opengate_ctx_t *ctx, zvp_opengate_mode_t mode)
 
     if (mode == ZVP_OPENGATE_MODE_BINNING_24P) {
         snprintf(ctx->status_msg, sizeof(ctx->status_msg),
-                 ZVP_TR("合并采样 24p (16:9 3x3) 已启用 (改写 %u 位点)", "Binning 24p 16:9 ON (%u sites)", "Bật gộp 3x3 24p (%u vị trí)", "ビニング 24p (16:9 3x3) 有効 (%u箇所)", "เปิด Binning 24p 16:9 (%u จุด)", "Binning 24p 16:9 ON (%u titik)", "合併取樣 24p (16:9 3x3) 已啟用 (改寫 %u 位點)"),
+                 ZVP_TR("合并采样 24p (16:9 3x3) 已启用 (改写 %u 位点)", "Binning 24p 16:9 ON (%u sites)", "Bật gộp 3x3 24p (%u vị trí)", "ビニング 24p (16:9 3x3) 有効 (%u箇所)", "เปิด Binning 24p 16:9 (%u จุด)", "Binning 24p 16:9 ON (%u titik)", "合併取樣 24p (16:9 3x3) 開咗 (%u 位點)"),
                  (unsigned)written);
     } else if (mode == ZVP_OPENGATE_MODE_BINNING_30P) {
         snprintf(ctx->status_msg, sizeof(ctx->status_msg),
-                 ZVP_TR("合并采样 25/30p (16:9 3x3) 已启用 (改写 %u 位点)", "Binning 25/30p 16:9 ON (%u sites)", "Bật gộp 3x3 25/30p (%u vị trí)", "ビニング 25/30p (16:9 3x3) 有効 (%u箇所)", "เปิด Binning 25/30p 16:9 (%u จุด)", "Binning 25/30p 16:9 ON (%u titik)", "合併取樣 25/30p (16:9 3x3) 已啟用 (改寫 %u 位點)"),
+                 ZVP_TR("合并采样 25/30p (16:9 3x3) 已启用 (改写 %u 位点)", "Binning 25/30p 16:9 ON (%u sites)", "Bật gộp 3x3 25/30p (%u vị trí)", "ビニング 25/30p (16:9 3x3) 有効 (%u箇所)", "เปิด Binning 25/30p 16:9 (%u จุด)", "Binning 25/30p 16:9 ON (%u titik)", "合併取樣 25/30p (16:9 3x3) 開咗 (%u 位點)"),
                  (unsigned)written);
     } else {
         snprintf(ctx->status_msg, sizeof(ctx->status_msg),
-                 ZVP_TR("已还原原厂模式 (恢复 %u 位点)", "Restored Stock Mode (%u sites)", "Đã về chế độ gốc (%u vị trí)", "純正モードへ復元 (%u箇所)", "คืนค่าโหมดเดิมแล้ว (%u จุด)", "Mode Bawaan Pulih (%u titik)", "已還原原廠模式 (恢復 %u 位點)"),
+                 ZVP_TR("已还原原厂模式 (恢复 %u 位点)", "Restored Stock Mode (%u sites)", "Đã về chế độ gốc (%u vị trí)", "純正モードへ復元 (%u箇所)", "คืนค่าโหมดเดิมแล้ว (%u จุด)", "Mode Bawaan Pulih (%u titik)", "還原咗原廠模式 (%u 位點)"),
                  (unsigned)written);
     }
     return 0;

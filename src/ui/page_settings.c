@@ -167,7 +167,7 @@ static void system_build(zvp_ui_t *ui, lv_obj_t *page)
     lv_obj_add_event_cb(s_sys.card_flip, on_flip_clicked, LV_EVENT_CLICKED, NULL);
 
     lv_obj_t *lt_fl = zvp_ui_make_label(s_sys.card_flip,
-                                        ZVP_TR("屏幕翻转自适应", "Auto Flip 180°", "Tự xoay 180°", "180°反転自動追従", "กลับจอ 180° อัตโนมัติ", "Putar Layar 180°", "螢幕翻轉自適應"),
+                                        ZVP_TR("屏幕翻转自适应", "Auto Flip 180°", "Tự xoay 180°", "180°反転自動追従", "กลับจอ 180° อัตโนมัติ", "Putar Layar 180°", "反 Mon 自動轉向"),
                                         &zvp_font_zh20, ZVP_COLOR_WHITE);
     lv_obj_set_pos(lt_fl, 16, 10);
     s_sys.badge_flip = zvp_ui_make_m1_badge(s_sys.card_flip, &s_sys.lbl_flip_badge);
@@ -207,7 +207,7 @@ static void system_build(zvp_ui_t *ui, lv_obj_t *page)
     lv_obj_add_event_cb(s_sys.card_temp, on_temp_clicked, LV_EVENT_CLICKED, NULL);
 
     lv_obj_t *lt_tp = zvp_ui_make_label(s_sys.card_temp,
-                                        ZVP_TR("温度浮窗 (常显机身/电源温度)", "Temp Overlay (Body / Battery)", "Nhiệt độ (Thân / Pin)", "温度表示 (本体/バッテリー)", "แสดงอุณหภูมิ (ตัว/แบต)", "Info Suhu (Bodi / Baterai)", "溫度浮窗 (常顯機身/電源溫度)"),
+                                        ZVP_TR("温度浮窗 (常显机身/电源温度)", "Temp Overlay (Body / Battery)", "Nhiệt độ (Thân / Pin)", "温度表示 (本体/バッテリー)", "แสดงอุณหภูมิ (ตัว/แบต)", "Info Suhu (Bodi / Baterai)", "溫度浮窗 (長顯機身/電池溫度)"),
                                         &zvp_font_zh20, ZVP_COLOR_WHITE);
     lv_obj_set_pos(lt_tp, 16, 9);
     s_sys.badge_temp = zvp_ui_make_m1_badge(s_sys.card_temp, &s_sys.lbl_temp_badge);
@@ -237,12 +237,12 @@ static void system_build(zvp_ui_t *ui, lv_obj_t *page)
     lv_obj_add_event_cb(s_sys.btn_recovery, on_recovery_clicked, LV_EVENT_CLICKED, NULL);
 
     s_sys.lbl_rec_title = zvp_ui_make_label(s_sys.btn_recovery,
-                                            ZVP_TR("安全复位 (恢复全部默认设置)", "Safe Reset (Restore All Defaults)", "Đặt lại mặc định", "安全リセット (全設定を初期化)", "รีเซ็ตปลอดภัย (คืนค่าเดิมทั้งหมด)", "Reset Aman (Pulihkan Bawaan)", "安全復位 (恢復全部預設設定)"),
+                                            ZVP_TR("安全复位 (恢复全部默认设置)", "Safe Reset (Restore All Defaults)", "Đặt lại mặc định", "安全リセット (全設定を初期化)", "รีเซ็ตปลอดภัย (คืนค่าเดิมทั้งหมด)", "Reset Aman (Pulihkan Bawaan)", "安全重設 (還原全部預設)"),
                                             &zvp_font_zh24, ZVP_COLOR_WHITE);
     lv_obj_set_pos(s_sys.lbl_rec_title, 18, 14);
 
     s_sys.lbl_rec_status = zvp_ui_make_label(s_sys.btn_recovery,
-                                             ZVP_TR("待命 (需连续确认两次以防误触)", "Ready (Tap twice to confirm)", "Chờ (Chạm 2 lần)", "待機中 (誤操作防止のため2回タップ)", "พร้อม (แตะ 2 ครั้งเพื่อยืนยัน)", "Siap (Ketuk 2x untuk konfirmasi)", "待命 (需連續確認兩次以防誤觸)"),
+                                             ZVP_TR("待命 (需连续确认两次以防误触)", "Ready (Tap twice to confirm)", "Chờ (Chạm 2 lần)", "待機中 (誤操作防止のため2回タップ)", "พร้อม (แตะ 2 ครั้งเพื่อยืนยัน)", "Siap (Ketuk 2x untuk konfirmasi)", "就緒 (連續撳兩次防誤觸)"),
                                              &zvp_font_zh18, ZVP_COLOR_TEXT_SUB);
     lv_obj_set_pos(s_sys.lbl_rec_status, 18, 54);
     lv_obj_set_width(s_sys.lbl_rec_status, 572);
@@ -258,7 +258,7 @@ static void system_build(zvp_ui_t *ui, lv_obj_t *page)
                                               "SD Gate: Active · Place B:/ZVP_OFF to disable plugin",
                                               "Thẻ đang bật · Tạo B:/ZVP_OFF để tắt plugin",
                                               "SDゲート: 有効 · B:/ZVP_OFF 配置で一時無効化",
-                                              "SD Gate: ทำงาน · วาง B:/ZVP_OFF เพื่อปิดชั่วคราว", "SD Gate: Aktif · Taruh B:/ZVP_OFF untuk matikan plugin", "卡控門禁: 已插卡啟用 · 放置 B:/ZVP_OFF 可臨時禁用外掛"),
+                                              "SD Gate: ทำงาน · วาง B:/ZVP_OFF เพื่อปิดชั่วคราว", "SD Gate: Aktif · Taruh B:/ZVP_OFF untuk matikan plugin", "插卡門禁: 開咗 · 放 B:/ZVP_OFF 可暫時停用插件"),
                                        &zvp_font_zh18, ZVP_COLOR_TEXT_SUB);
     lv_obj_set_pos(s_sys.lbl_gate, 16, 16);
 
@@ -267,7 +267,7 @@ static void system_build(zvp_ui_t *ui, lv_obj_t *page)
                                                  "ZVE10-Plugin · Free & Open Source · Not for Resale",
                                                  "ZVE10-Plugin · Mã nguồn mở miễn phí · Cấm bán lại",
                                                  "ZVE10-Plugin · 無料OSS · 商用転売禁止",
-                                                 "ZVE10-Plugin · โอเพนซอร์สฟรี · ห้ามจำหน่ายต่อ", "ZVE10-Plugin · Sumber Terbuka Gratis · Dilarang Dijual", "ZVE10-Plugin · 免費開源軟體 · 嚴禁商業倒賣"),
+                                                 "ZVE10-Plugin · โอเพนซอร์สฟรี · ห้ามจำหน่ายต่อ", "ZVE10-Plugin · Sumber Terbuka Gratis · Dilarang Dijual", "ZVE10-Plugin · 免費開源軟件 · 嚴禁商業轉售"),
                                           &zvp_font_zh18, ZVP_COLOR_WHITE);
     lv_obj_set_pos(lbl_oss, 16, 48);
 }
@@ -279,20 +279,20 @@ static void system_refresh(zvp_ui_t *ui, const zvp_runtime_t *rt)
 
     zvp_ui_set_m1_card_active(s_sys.card_flip, rt->input.auto_flip);
     zvp_ui_set_m1_badge(s_sys.badge_flip, s_sys.lbl_flip_badge,
-                        rt->input.auto_flip ? ZVP_TR("已开启", "ON", "Bật", "有効", "เปิด", "ON", "已開啟")
-                                            : ZVP_TR("已关闭", "OFF", "Tắt", "無効", "ปิด", "OFF", "已關閉"),
+                        rt->input.auto_flip ? ZVP_TR("已开启", "ON", "Bật", "有効", "เปิด", "ON", "開咗")
+                                            : ZVP_TR("已关闭", "OFF", "Tắt", "無効", "ปิด", "OFF", "熄咗"),
                         rt->input.auto_flip ? ZVP_UI_TONE_GREEN : ZVP_UI_TONE_NEUTRAL);
     zvp_ui_set_label_if_changed(s_sys.lbl_flip_desc,
                                 rt->input.auto_flip
                                     ? (rt->input.hw_flipped
-                                           ? ZVP_TR("自动跟随 · 当前 180°", "Auto · Now 180°", "Tự động · 180°", "自動追従 · 現在 180°", "อัตโนมัติ · ตอนนี้ 180°", "Oto · Kini 180°", "自動跟隨 · 當前 180°")
-                                           : ZVP_TR("自动跟随 · 当前正向", "Auto · Now Normal", "Tự động · Thường", "自動追従 · 現在 正立", "อัตโนมัติ · ตอนนี้ปกติ", "Oto · Kini Normal", "自動跟隨 · 當前正向"))
-                                    : ZVP_TR("锁定正向不翻转", "Keep Normal", "Giữ nguyên", "正立固定 (反転なし)", "ล็อกแนวปกติ", "Tetap Normal", "鎖定正向不翻轉"));
+                                           ? ZVP_TR("自动跟随 · 当前 180°", "Auto · Now 180°", "Tự động · 180°", "自動追従 · 現在 180°", "อัตโนมัติ · ตอนนี้ 180°", "Oto · Kini 180°", "自動跟隨 · 而家 180°")
+                                           : ZVP_TR("自动跟随 · 当前正向", "Auto · Now Normal", "Tự động · Thường", "自動追従 · 現在 正立", "อัตโนมัติ · ตอนนี้ปกติ", "Oto · Kini Normal", "自動跟隨 · 而家正向"))
+                                    : ZVP_TR("锁定正向不翻转", "Keep Normal", "Giữ nguyên", "正立固定 (反転なし)", "ล็อกแนวปกติ", "Tetap Normal", "鎖死正向唔轉"));
 
     zvp_ui_set_m1_card_active(s_sys.card_temp, rt->temp_display_enabled);
     zvp_ui_set_m1_badge(s_sys.badge_temp, s_sys.lbl_temp_badge,
-                        rt->temp_display_enabled ? ZVP_TR("已开启", "ON", "Bật", "有効", "เปิด", "ON", "已開啟")
-                                                 : ZVP_TR("已关闭", "OFF", "Tắt", "無効", "ปิด", "OFF", "已關閉"),
+                        rt->temp_display_enabled ? ZVP_TR("已开启", "ON", "Bật", "有効", "เปิด", "ON", "開咗")
+                                                 : ZVP_TR("已关闭", "OFF", "Tắt", "無効", "ปิด", "OFF", "熄咗"),
                         rt->temp_display_enabled ? ZVP_UI_TONE_GREEN : ZVP_UI_TONE_NEUTRAL);
 
 #if ZVP_FEAT_WIFI5G
@@ -346,7 +346,7 @@ static void system_refresh(zvp_ui_t *ui, const zvp_runtime_t *rt)
                                            "Tap / Press OK again to RESET all settings!",
                                            "Nhấn OK lần nữa để ĐẶT LẠI!",
                                            "再度タップ / OK で全設定を初期化！",
-                                           "แตะหรือกด OK อีกครั้งเพื่อรีเซ็ตทั้งหมด!", "Ketuk / Tekan OK lagi untuk RESET semua!", "再次點選 / 按 OK 立即重置全部外掛設定！"));
+                                           "แตะหรือกด OK อีกครั้งเพื่อรีเซ็ตทั้งหมด!", "Ketuk / Tekan OK lagi untuk RESET semua!", "再撳多一次 / 按 OK 即刻重設全部插件設定！"));
     } else if (rt->rec.phase == ZVP_REC_DONE) {
         lv_obj_set_style_bg_color(s_sys.btn_recovery, ZVP_COLOR_TONE_GREEN_BG, 0);
         lv_obj_set_style_border_color(s_sys.btn_recovery, ZVP_COLOR_EDIT_GREEN, 0);
@@ -357,7 +357,7 @@ static void system_refresh(zvp_ui_t *ui, const zvp_runtime_t *rt)
                                            "Reset complete. Reboot camera to apply.",
                                            "Đã đặt lại. Hãy khởi động lại.",
                                            "初期化完了。再起動して反映してください",
-                                           "รีเซ็ตเสร็จสิ้น กรุณารีสตาร์ทกล้อง", "Reset selesai. Reboot kamera untuk menerapkan.", "已復位至出廠預設，建議重啟相機生效"));
+                                           "รีเซ็ตเสร็จสิ้น กรุณารีสตาร์ทกล้อง", "Reset selesai. Reboot kamera untuk menerapkan.", "已經還原預設，建議重開相機生效"));
     } else {
         lv_obj_set_style_bg_color(s_sys.btn_recovery, ZVP_COLOR_M1_CARD, 0);
         lv_obj_set_style_border_color(s_sys.btn_recovery, ZVP_COLOR_M1_BORDER, 0);
@@ -368,7 +368,7 @@ static void system_refresh(zvp_ui_t *ui, const zvp_runtime_t *rt)
                                            "Ready (Clears prefs, Wi-Fi & keys; keeps SD LUTs)",
                                            "Chờ (Xóa cấu hình, giữ LUT trên thẻ)",
                                            "待機 (設定・Wi-Fi・キーを初期化、SD LUTは保持)",
-                                           "พร้อม (ล้างตั้งค่า/Wi-Fi/ปุ่ม คง LUT บน SD)", "Siap (Hapus prefs, Wi-Fi & tombol; LUT SD aman)", "待命 (清除 prefs / Wi-Fi 5G / 撥杆對映，保留 SD 卡濾鏡包)"));
+                                           "พร้อม (ล้างตั้งค่า/Wi-Fi/ปุ่ม คง LUT บน SD)", "Siap (Hapus prefs, Wi-Fi & tombol; LUT SD aman)", "就緒 (清晒設定同撥桿，保留 SD 卡檔案)"));
     }
 }
 

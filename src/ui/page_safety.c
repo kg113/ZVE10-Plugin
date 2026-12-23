@@ -144,12 +144,12 @@ void zvp_ui_safety_subpage_build(zvp_ui_t *ui, lv_obj_t *parent,
     lv_obj_add_flag(list, LV_OBJ_FLAG_SCROLLABLE);
 
     static const char *const k_row_titles[ZVP_SAFETY_UI_ROW_COUNT] = {
-        ZVP_TR("预设模式", "Preset Mode", "Chế độ", "プリセット", "โหมดพรีเซ็ต", "Mode Preset", "預設模式"),
-        ZVP_TR("手动焦距 (无触点)", "Manual Focal", "Tiêu cự tay", "手動焦点距離 (非電子)", "ทางยาวโฟกัส (มือหมุน)", "Fokal Manual", "手動焦距 (無觸點)"),
-        ZVP_TR("安全倍率系数", "Safety Mult", "Hệ số an toàn", "安全倍率係数", "ตัวคูณความเร็ว", "Pengali Aman", "安全倍率係數"),
-        ZVP_TR("APS-C 1.5x 系数", "1.5x Crop Factor", "Hệ số 1.5x", "APS-C 1.5x 換算", "ตัวคูณ 1.5x APS-C", "Faktor Crop 1.5x", "APS-C 1.5x 係數"),
-        ZVP_TR("稳妥固定速度", "Steady Speed", "Tốc độ ổn định", "手ブレ防止速度", "ความเร็วกันสั่น", "Kecepatan Stabil", "穩妥固定速度"),
-        ZVP_TR("抓拍固定速度", "Action Speed", "Tốc độ hành động", "動体撮影速度", "ความเร็วแอ็กชัน", "Kecepatan Aksi", "抓拍固定速度"),
+        ZVP_TR("预设模式", "Preset Mode", "Chế độ", "プリセット", "โหมดพรีเซ็ต", "Mode Preset", "安全模式"),
+        ZVP_TR("手动焦距 (无触点)", "Manual Focal", "Tiêu cự tay", "手動焦点距離 (非電子)", "ทางยาวโฟกัส (มือหมุน)", "Fokal Manual", "手動鏡焦距"),
+        ZVP_TR("安全倍率系数", "Safety Mult", "Hệ số an toàn", "安全倍率係数", "ตัวคูณความเร็ว", "Pengali Aman", "安全倍率"),
+        ZVP_TR("APS-C 1.5x 系数", "1.5x Crop Factor", "Hệ số 1.5x", "APS-C 1.5x 換算", "ตัวคูณ 1.5x APS-C", "Faktor Crop 1.5x", "APS-C 1.5x 換算"),
+        ZVP_TR("稳妥固定速度", "Steady Speed", "Tốc độ ổn định", "手ブレ防止速度", "ความเร็วกันสั่น", "Kecepatan Stabil", "穩陣固定快門"),
+        ZVP_TR("抓拍固定速度", "Action Speed", "Tốc độ hành động", "動体撮影速度", "ความเร็วแอ็กชัน", "Kecepatan Aksi", "抓拍固定快門"),
     };
 
     for (uint32_t i = 0u; i < ZVP_SAFETY_UI_ROW_COUNT; ++i) {
@@ -335,7 +335,7 @@ void zvp_ui_safety_format_summary(const zvp_runtime_t *rt, char *buf, size_t cap
         *out_active = (sc->preset != ZVP_SAFETY_PRESET_OFF);
     }
     if (sc->preset == ZVP_SAFETY_PRESET_OFF) {
-        snprintf(buf, cap, "%s", ZVP_TR("已关闭 · 原厂逻辑", "OFF · Stock", "Tắt · Gốc", "切 · 純正制御", "ปิด · ค่าเดิม", "OFF · Bawaan", "已關閉 · 原廠邏輯"));
+        snprintf(buf, cap, "%s", ZVP_TR("已关闭 · 原厂逻辑", "OFF · Stock", "Tắt · Gốc", "切 · 純正制御", "ปิด · ค่าเดิม", "OFF · Bawaan", "熄咗 · 用返原廠"));
     } else if (sc->has_electronic_lens && sc->live_focal_x10 > 0u) {
         snprintf(buf, cap, "%u.%umm · %s (%s)",
                  (unsigned)(sc->live_focal_x10 / 10u),
@@ -412,7 +412,7 @@ void zvp_ui_show_safety_toast(zvp_ui_t *ui, const zvp_runtime_t *rt)
     char sspd[24], tbuf[96];
     zvp_ui_format_safety_frac(sc->eff_still_numer, sc->eff_still_denom, sspd, sizeof(sspd));
     if (sc->preset == ZVP_SAFETY_PRESET_OFF) {
-        snprintf(tbuf, sizeof(tbuf), "%s", ZVP_TR("安全快门: 已关闭 (原厂)", "Safety: OFF (Stock)", "An toàn: Tắt", "安全SS: 切 (純正)", "ชัตเตอร์ปลอดภัย: ปิด", "Rana Aman: OFF (Bawaan)", "安全快門: 已關閉 (原廠)"));
+        snprintf(tbuf, sizeof(tbuf), "%s", ZVP_TR("安全快门: 已关闭 (原厂)", "Safety: OFF (Stock)", "An toàn: Tắt", "安全SS: 切 (純正)", "ชัตเตอร์ปลอดภัย: ปิด", "Rana Aman: OFF (Bawaan)", "安全快門: 熄咗 (原廠)"));
     } else {
         snprintf(tbuf, sizeof(tbuf), ZVP_TR("安全快门: %s (%s)", "Safety: %s (%s)", "An toàn: %s (%s)", "安全SS: %s (%s)", "ชัตเตอร์ปลอดภัย: %s (%s)", "Rana Aman: %s (%s)", "安全快門: %s (%s)"),
                  zvp_safety_preset_label(sc->preset, ui_lang), sspd);

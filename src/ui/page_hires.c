@@ -398,7 +398,7 @@ static void hires_pick_param(zvp_runtime_t *rt, uint8_t group, uint8_t idx, cons
                      ZVP_TR("10bit 已自动切至 4:2:2 (硬件要求)",
                             "10bit auto-switched to 4:2:2", "10bit tu chon 4:2:2",
                             "10bitのため4:2:2へ自動切替",
-                            "สลับเป็น 4:2:2 อัตโนมัติ (10bit)", "10bit otomatis ke 4:2:2", "10bit 已自動切至 4:2:2 (硬體要求)"));
+                            "สลับเป็น 4:2:2 อัตโนมัติ (10bit)", "10bit otomatis ke 4:2:2", "10bit 自動轉做 4:2:2 (硬體要求)"));
         }
     } else if (group == 1u) {
         s_img.pick_fmt = idx & 1u;
@@ -408,7 +408,7 @@ static void hires_pick_param(zvp_runtime_t *rt, uint8_t group, uint8_t idx, cons
                      ZVP_TR("4:2:0 已自动切至 8bit (支持机内回放)",
                             "4:2:0 auto-switched to 8bit", "4:2:0 tu chon 8bit",
                             "4:2:0のため8bitへ自動切替 (本体再生可)",
-                            "สลับเป็น 8bit อัตโนมัติ (ดูในกล้องได้)", "4:2:0 otomatis ke 8bit", "4:2:0 已自動切至 8bit (支援機內重播)"));
+                            "สลับเป็น 8bit อัตโนมัติ (ดูในกล้องได้)", "4:2:0 otomatis ke 8bit", "4:2:0 自動轉做 8bit (機身直接睇得返)"));
         }
     } else if (group == 2u) {
         s_img.pick_rate = (idx <= 3u) ? idx : 1u;
@@ -1151,8 +1151,8 @@ static void imaging_build(zvp_ui_t *ui, lv_obj_t *page)
 
     lv_obj_t *lt_hr = zvp_ui_make_label(s_img.card_hires,
                                         ZVP_FEAT_CRAW
-                                            ? ZVP_TR("视频采样/码率", "Sampling/Bitrate", "Lấy mẫu", "サンプリング", "แซมปลิง", "Sampling", "影片取樣/位元速率")
-                                            : ZVP_TR("视频采样与码率增强", "Video Sampling & Bitrate", "Lấy mẫu video", "動画サンプリング・ビットレート", "แซมปลิงวิดีโอและบิตเรต", "Sampling Video & Bitrate", "影片取樣與位元速率增強"),
+                                            ? ZVP_TR("视频采样/码率", "Sampling/Bitrate", "Lấy mẫu", "サンプリング", "แซมปลิง", "Sampling", "拍片超採/高碼率")
+                                            : ZVP_TR("视频采样与码率增强", "Video Sampling & Bitrate", "Lấy mẫu video", "動画サンプリング・ビットレート", "แซมปลิงวิดีโอและบิตเรต", "Sampling Video & Bitrate", "拍片超採同高碼率"),
                                         ZVP_FEAT_CRAW ? &zvp_font_zh20 : &zvp_font_zh24, ZVP_COLOR_WHITE);
     lv_obj_set_pos(lt_hr, 14, top_title_y);
 
@@ -1173,12 +1173,12 @@ static void imaging_build(zvp_ui_t *ui, lv_obj_t *page)
 
     lv_obj_t *hr_hint = zvp_ui_make_label(s_img.card_hires,
                                           ZVP_FEAT_CRAW
-                                              ? ZVP_TR("按 OK 配置 4.9K/码率 >", "OK: sampling & bitrate >", "OK: lấy mẫu >", "OK: 設定 >", "OK: ตั้งค่า >", "OK: atur sampling >", "按 OK 配置 4.9K/位元速率 >")
+                                              ? ZVP_TR("按 OK 配置 4.9K/码率 >", "OK: sampling & bitrate >", "OK: lấy mẫu >", "OK: 設定 >", "OK: ตั้งค่า >", "OK: atur sampling >", "撳 OK 較 4.9K / 碼率 >")
                                               : ZVP_TR("点击或按 OK 配置 4.9K 超采 / 全幅合并 / 码率 >",
                                                        "Press OK to configure sampling & bitrate >",
                                                        "Nhấn OK để cấu hình lấy mẫu >",
                                                        "OKで 4.9K超解像 / ビニング / 帯域を設定 >",
-                                                       "กด OK เพื่อตั้งค่า 4.9K / Binning >", "Tekan OK untuk atur sampling & bitrate >", "點選或按 OK 配置 4.9K 超採 / 全幅合併 / 位元速率 >"),
+                                                       "กด OK เพื่อตั้งค่า 4.9K / Binning >", "Tekan OK untuk atur sampling & bitrate >", "篤或撳 OK 較 4.9K 超採 / 全幅合併 / 碼率 >"),
                                           &zvp_font_zh18, ZVP_COLOR_TEXT_DIS);
     lv_obj_set_pos(hr_hint, 14, top_hint_y);
     if (!ZVP_FEAT_CRAW) {
@@ -1244,7 +1244,7 @@ static void imaging_build(zvp_ui_t *ui, lv_obj_t *page)
     lv_obj_set_size(s_img.btn_safety_badge, 124, top_badge_h);
     zvp_ui_style_m1_mini_btn(s_img.btn_safety_badge, ZVP_UI_TONE_NEUTRAL);
     lv_obj_add_event_cb(s_img.btn_safety_badge, on_safety_badge_clicked, LV_EVENT_CLICKED, NULL);
-    s_img.lbl_safety_badge = zvp_ui_make_label(s_img.btn_safety_badge, ZVP_TR("关闭", "OFF", "Tắt", "切", "ปิด", "OFF", "關閉"),
+    s_img.lbl_safety_badge = zvp_ui_make_label(s_img.btn_safety_badge, ZVP_TR("关闭", "OFF", "Tắt", "切", "ปิด", "OFF", "熄咗"),
                                                 &zvp_font_zh18, ZVP_COLOR_TEXT_SUB);
     lv_obj_center(s_img.lbl_safety_badge);
 
@@ -1258,7 +1258,7 @@ static void imaging_build(zvp_ui_t *ui, lv_obj_t *page)
                                                 "Press OK to configure focal length & limits >",
                                                 "Nhấn OK để cấu hình tiêu cự >",
                                                 "OKで焦点距離と下限速度を設定 >",
-                                                "กด OK เพื่อตั้งค่าทางยาวโฟกัส >", "Tekan OK untuk atur fokal & batas >", "點選或按 OK 設定鏡頭焦距與閾值 >"),
+                                                "กด OK เพื่อตั้งค่าทางยาวโฟกัส >", "Tekan OK untuk atur fokal & batas >", "篤或撳 OK 較鏡頭焦距同快門下限 >"),
                                          &zvp_font_zh18, ZVP_COLOR_TEXT_DIS);
     lv_obj_set_pos(saf_go, 16, top_hint_y);
 #endif
@@ -1359,7 +1359,7 @@ static void imaging_build(zvp_ui_t *ui, lv_obj_t *page)
         zvp_ui_style_m1_mini_btn(s_img.btn_raw_badge, ZVP_UI_TONE_NEUTRAL);
         lv_obj_add_event_cb(s_img.btn_raw_badge, on_raw_badge_clicked, LV_EVENT_CLICKED, NULL);
         s_img.lbl_raw_badge = zvp_ui_make_label(s_img.btn_raw_badge,
-                                                ZVP_TR("已启用", "ON", "Bật", "有効", "เปิด", "ON", "已啟用"),
+                                                ZVP_TR("已启用", "ON", "Bật", "有効", "เปิด", "ON", "開咗"),
                                                 &zvp_font_zh18, ZVP_COLOR_WHITE);
         lv_obj_center(s_img.lbl_raw_badge);
 
@@ -1384,7 +1384,7 @@ static void imaging_build(zvp_ui_t *ui, lv_obj_t *page)
         lv_obj_add_event_cb(s_img.card_awb, on_awb_card_clicked, LV_EVENT_CLICKED, NULL);
 
         lv_obj_t *lt_awb = zvp_ui_make_label(s_img.card_awb,
-                                             ZVP_TR("白平衡优化", "AWB Optimize", "Tối ưu AWB", "AWB最適化", "ปรับสมดุลขาว", "Optimasi AWB", "白平衡最佳化"),
+                                             ZVP_TR("白平衡优化", "AWB Optimize", "Tối ưu AWB", "AWB最適化", "ปรับสมดุลขาว", "Optimasi AWB", "白平衡優化"),
                                              &zvp_font_zh20, ZVP_COLOR_WHITE);
         lv_obj_set_pos(lt_awb, pad_x, title_y);
         lv_obj_set_width(lt_awb, title_w);
@@ -1413,7 +1413,7 @@ static void imaging_build(zvp_ui_t *ui, lv_obj_t *page)
         lv_obj_add_event_cb(s_img.card_reclock, on_reclock_card_clicked, LV_EVENT_CLICKED, NULL);
 
         lv_obj_t *lt_rl = zvp_ui_make_label(s_img.card_reclock,
-                                            ZVP_TR("录像锁定", "Rec Lock", "Khóa quay", "録画ロック", "ล็อกถ่าย", "Kunci Rekam", "錄影鎖定"),
+                                            ZVP_TR("录像锁定", "Rec Lock", "Khóa quay", "録画ロック", "ล็อกถ่าย", "Kunci Rekam", "拍片鎖定"),
                                             &zvp_font_zh20, ZVP_COLOR_WHITE);
         lv_obj_set_pos(lt_rl, pad_x, title_y);
         lv_obj_set_width(lt_rl, title_w);
@@ -1446,12 +1446,12 @@ static void imaging_build(zvp_ui_t *ui, lv_obj_t *page)
     lv_obj_add_flag(s_img.sub_hires, LV_OBJ_FLAG_HIDDEN);
 
     (void)zvp_ui_make_m1_subhead(s_img.sub_hires,
-                                 ZVP_TR("视频采样与码率", "Video Sampling", "Lấy mẫu video", "動画サンプリング", "แซมปลิงวิดีโอ", "Sampling Video", "影片取樣與位元速率"),
+                                 ZVP_TR("视频采样与码率", "Video Sampling", "Lấy mẫu video", "動画サンプリング", "แซมปลิงวิดีโอ", "Sampling Video", "拍片超採同高碼率"),
                                  on_hr_back_clicked, NULL,
                                  &s_img.btn_hr_back, &s_img.lbl_hr_head_summary);
 
     static const char *const k_mode_txts[4] = {
-        ZVP_TR("原厂关闭", "Stock OFF", "Tắt gốc", "純正 (切)", "เดิม (ปิด)", "Bawaan OFF", "原廠關閉"),
+        ZVP_TR("原厂关闭", "Stock OFF", "Tắt gốc", "純正 (切)", "เดิม (ปิด)", "Bawaan OFF", "原廠熄咗"),
         ZVP_TR("4.9K -> HD", "4.9K -> HD", "4.9K -> HD", "4.9K -> HD", "4.9K -> HD", "4.9K -> HD", "4.9K -> HD"),
         ZVP_TR("4.9K -> 4K", "4.9K -> 4K", "4.9K -> 4K", "4.9K -> 4K", "4.9K -> 4K", "4.9K -> 4K", "4.9K -> 4K"),
         ZVP_TR("合并 HD", "Binning HD", "Gộp HD", "ビニング HD", "Binning HD", "Binning HD", "合併 HD"),
@@ -1470,7 +1470,7 @@ static void imaging_build(zvp_ui_t *ui, lv_obj_t *page)
     lv_obj_t *mat_box = zvp_ui_make_panel(s_img.sub_hires, 16, 118, 608, 214, LV_OPA_COVER);
     lv_obj_set_style_bg_color(mat_box, ZVP_COLOR_M1_CARD, 0);
 
-    lv_obj_t *r_fps = make_matrix_row(mat_box, 8, ZVP_TR("帧率时序", "Framerate", "Khung hình", "フレームレート", "เฟรมเรต", "Framerate", "幀率時序"));
+    lv_obj_t *r_fps = make_matrix_row(mat_box, 8, ZVP_TR("帧率时序", "Framerate", "Khung hình", "フレームレート", "เฟรมเรต", "Framerate", "幀率"));
     s_img.fps_btns[0] = make_matrix_btn(r_fps, 96, 240, "24p",    (3u << 8u) | 0u, &s_img.fps_lbls[0]);
     s_img.fps_btns[1] = make_matrix_btn(r_fps, 346, 240, "25/30p", (3u << 8u) | 1u, &s_img.fps_lbls[1]);
 
@@ -1482,7 +1482,7 @@ static void imaging_build(zvp_ui_t *ui, lv_obj_t *page)
     s_img.fmt_btns[0] = make_matrix_btn(r_fmt, 96, 240, "4:2:2", (1u << 8u) | 0u, &s_img.fmt_lbls[0]);
     s_img.fmt_btns[1] = make_matrix_btn(r_fmt, 346, 240, "4:2:0", (1u << 8u) | 1u, &s_img.fmt_lbls[1]);
 
-    lv_obj_t *r_rat = make_matrix_row(mat_box, 158, ZVP_TR("码率", "Bitrate", "Bitrate", "ビットレート", "บิตเรต", "Bitrate", "位元速率"));
+    lv_obj_t *r_rat = make_matrix_row(mat_box, 158, ZVP_TR("码率", "Bitrate", "Bitrate", "ビットレート", "บิตเรต", "Bitrate", "碼率"));
     static const char *const k_rt_txts[4] = { "50M", "100M", "150M", "200M" };
     for (int i = 0; i < 4; ++i) {
         s_img.rate_btns[i] = make_matrix_btn(r_rat, 96 + i * 123, 118, k_rt_txts[i],
@@ -1749,7 +1749,7 @@ static void imaging_refresh(zvp_ui_t *ui, const zvp_runtime_t *rt)
                              is_off ? ZVP_UI_TONE_NEUTRAL : ZVP_UI_TONE_AMBER);
     zvp_ui_set_label_if_changed(s_img.lbl_hires_badge,
                                 is_off ? ZVP_TR("原厂", "Stock", "Gốc", "純正", "เดิม", "Bawaan", "原廠")
-                                       : ZVP_TR("已启用", "Active", "Đang bật", "有効", "เปิด", "Aktif", "已啟用"));
+                                       : ZVP_TR("已启用", "Active", "Đang bật", "有効", "เปิด", "Aktif", "開咗"));
 #endif
 
 #if ZVP_FEAT_SAFETY_SHUTTER
@@ -1850,13 +1850,13 @@ static void imaging_refresh(zvp_ui_t *ui, const zvp_runtime_t *rt)
         zvp_ui_set_mini_btn_tone(s_img.btn_raw_badge,
                                  raw_on ? ZVP_UI_TONE_AMBER : ZVP_UI_TONE_NEUTRAL);
         zvp_ui_set_label_if_changed(s_img.lbl_raw_badge,
-                                    raw_on ? ZVP_TR("已启用", "ON", "Bật", "有効", "เปิด", "ON", "已啟用")
-                                           : ZVP_TR("已关闭", "OFF", "Tắt", "切", "ปิด", "OFF", "已關閉"));
+                                    raw_on ? ZVP_TR("已启用", "ON", "Bật", "有効", "เปิด", "ON", "開咗")
+                                           : ZVP_TR("已关闭", "OFF", "Tắt", "切", "ปิด", "OFF", "熄咗"));
     }
     if (s_img.sub_raw) {
         zvp_ui_set_label_if_changed(s_img.lbl_raw_head_summary,
                                     raw_on ? raw_sum
-                                           : ZVP_TR("原厂关闭", "Stock OFF", "Tắt gốc", "純正 (切)", "เดิม (ปิด)", "Bawaan OFF", "原廠關閉"));
+                                           : ZVP_TR("原厂关闭", "Stock OFF", "Tắt gốc", "純正 (切)", "เดิม (ปิด)", "Bawaan OFF", "原廠熄咗"));
         zvp_ui_set_mini_btn_tone(s_img.btn_raw_enable,
                                  raw_on ? ZVP_UI_TONE_AMBER : ZVP_UI_TONE_NEUTRAL);
         zvp_ui_set_mini_btn_tone(s_img.btn_raw_disable,
@@ -1883,12 +1883,12 @@ static void imaging_refresh(zvp_ui_t *ui, const zvp_runtime_t *rt)
                                                  "Burst & bracket share one path · Silent fixed 12bit · Reboot restores stock",
                                                  "Liên tấm và bracket dùng chung · Chụp tĩnh cố định 12bit · Khởi động lại về gốc",
                                                  "連写/ブラケットは共通経路 · 静音は12bit固定 · 再起動で純正に戻ります",
-                                                 "ถ่ายต่อเนื่องและบราเก็ตใช้พาธร่วม · ชัตเตอร์เงียบล็อก 12bit · รีสตาร์ทกลับค่าเดิม", "Burst & bracket satu jalur · Senyap 12bit · Reboot kembali bawaan", "連拍與包圍共用硬體路徑 · 靜音快門固定 12bit · 重啟恢復原廠")
+                                                 "ถ่ายต่อเนื่องและบราเก็ตใช้พาธร่วม · ชัตเตอร์เงียบล็อก 12bit · รีสตาร์ทกลับค่าเดิม", "Burst & bracket satu jalur · Senyap 12bit · Reboot kembali bawaan", "連拍同包圍共用路徑 · 靜音快門固定 12bit · 重開還原原廠")
                                         : ZVP_TR("已关闭 · 已恢复原厂 RAW 位深 (机械单拍 14bit / 其余 12bit)",
                                                  "OFF · Restored stock RAW bit depth (Mech Single 14bit / others 12bit)",
                                                  "Đã tắt · Khôi phục độ sâu RAW gốc (Cơ 1 tấm 14bit / còn lại 12bit)",
                                                  "切 · 純正 RAW ビット深度へ復元済 (機械単写 14bit / その他 12bit)",
-                                                 "ปิด · คืนค่า RAW เดิมแล้ว (กลไกเดี่ยว 14bit / อื่นๆ 12bit)", "OFF · RAW kembali bawaan (Mek Tunggal 14bit / lain 12bit)", "已關閉 · 已恢復原廠 RAW 位深 (機械單拍 14bit / 其餘 12bit)"));
+                                                 "ปิด · คืนค่า RAW เดิมแล้ว (กลไกเดี่ยว 14bit / อื่นๆ 12bit)", "OFF · RAW kembali bawaan (Mek Tunggal 14bit / lain 12bit)", "熄咗 · 用返原廠 RAW 位深 (機械單拍 14bit / 其餘 12bit)"));
     }
 #endif
 
@@ -1897,8 +1897,8 @@ static void imaging_refresh(zvp_ui_t *ui, const zvp_runtime_t *rt)
         bool awb_on = rt->awb_opt_enabled && zvp_awb_patch_is_applied();
         zvp_ui_set_m1_card_active(s_img.card_awb, awb_on);
         zvp_ui_set_m1_badge(s_img.badge_awb, s_img.lbl_awb_badge,
-                            awb_on ? ZVP_TR("已开启", "ON", "Bật", "有効", "เปิด", "ON", "已開啟")
-                                   : ZVP_TR("已关闭", "OFF", "Tắt", "無効", "ปิด", "OFF", "已關閉"),
+                            awb_on ? ZVP_TR("已开启", "ON", "Bật", "有効", "เปิด", "ON", "開咗")
+                                   : ZVP_TR("已关闭", "OFF", "Tắt", "無効", "ปิด", "OFF", "熄咗"),
                             awb_on ? ZVP_UI_TONE_GREEN : ZVP_UI_TONE_NEUTRAL);
         zvp_ui_set_label_if_changed(s_img.lbl_awb_desc,
                                     awb_on
@@ -1919,17 +1919,17 @@ static void imaging_refresh(zvp_ui_t *ui, const zvp_runtime_t *rt)
     if (s_img.card_reclock) {
         zvp_rec_lock_mode_t m = rt->rec_lock.mode;
         bool rl_on = (m != ZVP_REC_LOCK_OFF);
-        const char *badge_txt = ZVP_TR("关闭", "OFF", "Tắt", "切", "ปิด", "OFF", "關閉");
-        const char *desc_txt  = ZVP_TR("录影不自动锁定", "No auto lock", "Không khóa tự động", "録画時自動ロックなし", "ไม่ล็อกอัตโนมัติ", "Tanpa kunci otomatis", "錄影不自動鎖定");
+        const char *badge_txt = ZVP_TR("关闭", "OFF", "Tắt", "切", "ปิด", "OFF", "熄咗");
+        const char *desc_txt  = ZVP_TR("录影不自动锁定", "No auto lock", "Không khóa tự động", "録画時自動ロックなし", "ไม่ล็อกอัตโนมัติ", "Tanpa kunci otomatis", "拍片唔自動鎖");
         if (m == ZVP_REC_LOCK_AWB) {
             badge_txt = "AWB";
-            desc_txt  = ZVP_TR("录影锁自动白平衡", "Lock AWB while rec", "Khóa AWB khi quay", "録画中AWB固定", "ล็อก AWB ขณะอัด", "Kunci AWB saat rekam", "錄影鎖自動白平衡");
+            desc_txt  = ZVP_TR("录影锁自动白平衡", "Lock AWB while rec", "Khóa AWB khi quay", "録画中AWB固定", "ล็อก AWB ขณะอัด", "Kunci AWB saat rekam", "拍片自動鎖 AWB");
         } else if (m == ZVP_REC_LOCK_AE) {
             badge_txt = "AE";
-            desc_txt  = ZVP_TR("录影锁自动曝光", "Lock AE while rec", "Khóa AE khi quay", "録画中AE固定", "ล็อก AE ขณะอัด", "Kunci AE saat rekam", "錄影鎖自動曝光");
+            desc_txt  = ZVP_TR("录影锁自动曝光", "Lock AE while rec", "Khóa AE khi quay", "録画中AE固定", "ล็อก AE ขณะอัด", "Kunci AE saat rekam", "拍片自動鎖 AE");
         } else if (m == ZVP_REC_LOCK_BOTH) {
             badge_txt = "AWB+AE";
-            desc_txt  = ZVP_TR("录影同步锁 AWB/AE", "Lock AWB & AE", "Khóa AWB & AE", "録画中AWB/AE固定", "ล็อก AWB และ AE", "Kunci AWB & AE", "錄影同步鎖 AWB/AE");
+            desc_txt  = ZVP_TR("录影同步锁 AWB/AE", "Lock AWB & AE", "Khóa AWB & AE", "録画中AWB/AE固定", "ล็อก AWB และ AE", "Kunci AWB & AE", "拍片一齊鎖 AWB/AE");
         }
         zvp_ui_set_m1_card_active(s_img.card_reclock, rl_on);
         zvp_ui_set_m1_badge(s_img.badge_reclock, s_img.lbl_reclock_badge,
@@ -2083,16 +2083,16 @@ static void imaging_refresh(zvp_ui_t *ui, const zvp_runtime_t *rt)
                                 "Stock movie spec active. Select 4.9K or Binning above to customize.",
                                 "Đang dùng cấu hình gốc.",
                                 "現在は純正仕様です。上の4.9Kまたはビニングで変更できます。",
-                                "ใช้ค่าเดิมอยู่ เลือก 4.9K หรือ Binning ด้านบน", "Spek video bawaan aktif. Pilih 4.9K atau Binning di atas untuk atur.", "當前為原廠預設規格。選擇上方 4.9K 超採或全幅合併可解鎖高規格選項。"));
+                                "ใช้ค่าเดิมอยู่ เลือก 4.9K หรือ Binning ด้านบน", "Spek video bawaan aktif. Pilih 4.9K atau Binning di atas untuk atur.", "而家係原廠預設規格。揀上面 4.9K 超採或者全幅合併就解鎖高規格。"));
             } else {
                 const char *pb = (s_img.pick_fmt == 1u)
-                    ? ZVP_TR("支持机内回放", "In-cam playback OK", "Xem trên máy OK", "カメラ内再生可", "ดูในกล้องได้", "Putar di kamera OK", "支援機內重播")
-                    : ZVP_TR("需导出电脑回放", "PC playback only", "Xem trên PC", "PC再生のみ", "ดูบน PC เท่านั้น", "Putar di PC saja", "需匯出電腦重播");
+                    ? ZVP_TR("支持机内回放", "In-cam playback OK", "Xem trên máy OK", "カメラ内再生可", "ดูในกล้องได้", "Putar di kamera OK", "機身直接睇得返")
+                    : ZVP_TR("需导出电脑回放", "PC playback only", "Xem trên PC", "PC再生のみ", "ดูบน PC เท่านั้น", "Putar di PC saja", "要過落電腦先睇到");
                 const char *ms = "";
                 if (rt->movie_sync_rc == -EBUSY) {
-                    ms = ZVP_TR(" · [录影中]", " · [Rec locked]", " · [Đang quay]", " · [録画中]", " · [กำลังอัด]", " · [Terkunci rekam]", " · [錄影中]");
+                    ms = ZVP_TR(" · [录影中]", " · [Rec locked]", " · [Đang quay]", " · [録画中]", " · [กำลังอัด]", " · [Terkunci rekam]", " · [拍緊片]");
                 } else if (rt->movie_sync_rc == -ENOTSUP) {
-                    ms = ZVP_TR(" · [PAL 需手动切规格]", " · [PAL: set spec manually]", " · [PAL: chọn thủ công]", " · [PAL: 手動で仕様選択]", " · [PAL: ตั้งค่าเอง]", " · [PAL: atur spek manual]", " · [PAL 需手動切規格]");
+                    ms = ZVP_TR(" · [PAL 需手动切规格]", " · [PAL: set spec manually]", " · [PAL: chọn thủ công]", " · [PAL: 手動で仕様選択]", " · [PAL: ตั้งค่าเอง]", " · [PAL: atur spek manual]", " · [PAL 要手動轉規格]");
                 } else if (rt->movie_sync_rc == -ENOSYS) {
                     ms = ZVP_TR(" · [制式读取失败]", " · [TV sys read failed]", " · [Lỗi đọc hệ TV]", " · [方式読取失敗]", " · [อ่านระบบทีวีไม่สำเร็จ]", " · [Gagal baca sistem TV]", " · [制式讀取失敗]");
                 }

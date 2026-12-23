@@ -1521,7 +1521,7 @@ void zvp_sound_scan(zvp_sound_mgr_t *mgr)
                  (unsigned)sd_count, (unsigned)(mgr->count - sd_count));
     } else {
         snprintf(mgr->last_source_label, sizeof(mgr->last_source_label),
-                 "%s", ZVP_TR("仅内置预设 (未发现SD WAV)", "Built-in only (No SD WAV)", "Chỉ có âm cài sẵn (thẻ thiếu WAV)", "内蔵のみ (SDにWAVなし)", "เฉพาะในตัว (ไม่พบ WAV บน SD)", "Bawaan saja (No SD WAV)", "僅內建預設 (未發現SD WAV)"));
+                 "%s", ZVP_TR("仅内置预设 (未发现SD WAV)", "Built-in only (No SD WAV)", "Chỉ có âm cài sẵn (thẻ thiếu WAV)", "内蔵のみ (SDにWAVなし)", "เฉพาะในตัว (ไม่พบ WAV บน SD)", "Bawaan saja (No SD WAV)", "得內建預設 (搵唔到 SD WAV)"));
 #if !defined(_WIN32) && !defined(ZVP_HOST_TEST)
         if (!mgr->override_dir[0] &&
             __atomic_fetch_add(&g_fsys_probe_count, 1u, __ATOMIC_RELAXED) < 3u) {

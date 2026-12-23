@@ -220,15 +220,15 @@ const char *zvp_safety_mult_label(size_t idx, int lang)
     if (idx >= ZVP_SAFETY_MULT_COUNT) {
         idx = ZVP_SAFETY_DEFAULT_MULT_IDX;
     }
-    static const char *const k_lbl[5][6] = {
-        /* 0:EN          1:ZH          2:VI          3:JA           4:TH             5:ID */
-        { "Slower 0.25x", "最慢 0.25x", "Rất chậm",   "低速 0.25x",  "ช้าสุด 0.25x",  "Lambat 0.25x" },
-        { "Slow 0.5x",    "较慢 0.5x",  "Chậm 0.5x",  "やや遅 0.5x", "ช้า 0.5x",      "Pelan 0.5x"   },
-        { "Standard 1x",  "标准 1.0x",  "Chuẩn 1x",   "標準 1.0x",   "มาตรฐาน 1x",    "Standar 1x"   },
-        { "Fast 2x",      "较快 2.0x",  "Nhanh 2x",   "やや速 2.0x", "เร็ว 2x",       "Cepat 2x"     },
-        { "Faster 4x",    "最快 4.0x",  "Rất nhanh",  "高速 4.0x",   "เร็วสุด 4x",    "Tercepat 4x"  },
+    static const char *const k_lbl[5][7] = {
+        /* 0:EN          1:ZH          2:VI          3:JA           4:TH             5:ID             6:TW */
+        { "Slower 0.25x", "最慢 0.25x", "Rất chậm",   "低速 0.25x",  "ช้าสุด 0.25x",  "Lambat 0.25x", "最慢 0.25x" },
+        { "Slow 0.5x",    "较慢 0.5x",  "Chậm 0.5x",  "やや遅 0.5x", "ช้า 0.5x",      "Pelan 0.5x",   "較慢 0.5x"  },
+        { "Standard 1x",  "标准 1.0x",  "Chuẩn 1x",   "標準 1.0x",   "มาตรฐาน 1x",    "Standar 1x",   "標準 1.0x"  },
+        { "Fast 2x",      "较快 2.0x",  "Nhanh 2x",   "やや速 2.0x", "เร็ว 2x",       "Cepat 2x",     "較快 2.0x"  },
+        { "Faster 4x",    "最快 4.0x",  "Rất nhanh",  "高速 4.0x",   "เร็วสุด 4x",    "Tercepat 4x",  "最快 4.0x"  },
     };
-    int li = (lang >= 0 && lang <= 5) ? lang : 1;
+    int li = (lang >= 0 && lang <= 6) ? lang : 1;
     return k_lbl[idx][li];
 }
 
@@ -615,7 +615,7 @@ int zvp_safety_apply(zvp_safety_shutter_ctx_t *ctx)
 
     if (!verify_oril_v4(&ctx->ops)) {
         snprintf(ctx->status_msg, sizeof(ctx->status_msg),
-                 "%s", ZVP_TR("固件 ORIL v4 头校验未通过", "ORIL v4 check failed", "Lỗi kiểm tra ORIL v4", "FW ORIL v4 検証失敗", "ตรวจสอบ ORIL v4 ไม่ผ่าน", "Cek ORIL v4 gagal", "韌體 ORIL v4 頭校驗未透過"));
+                 "%s", ZVP_TR("固件 ORIL v4 头校验未通过", "ORIL v4 check failed", "Lỗi kiểm tra ORIL v4", "FW ORIL v4 検証失敗", "ตรวจสอบ ORIL v4 ไม่ผ่าน", "Cek ORIL v4 gagal", "韌體 ORIL v4 校驗唔過"));
         ctx->last_rc = -2;
         return -2;
     }
@@ -636,7 +636,7 @@ int zvp_safety_apply(zvp_safety_shutter_ctx_t *ctx)
             ctx->active_flags = 0u;
         }
         snprintf(ctx->status_msg, sizeof(ctx->status_msg),
-                 "%s", ZVP_TR("已关闭 · 原厂逻辑", "OFF · Stock AE", "Tắt · AE gốc", "切 · 純正AE制御", "ปิด · AE เดิม", "OFF · AE Bawaan", "已關閉 · 原廠邏輯"));
+                 "%s", ZVP_TR("已关闭 · 原厂逻辑", "OFF · Stock AE", "Tắt · AE gốc", "切 · 純正AE制御", "ปิด · AE เดิม", "OFF · AE Bawaan", "熄咗 · 用返原廠"));
         ctx->last_rc = 0;
         return 0;
     }
@@ -792,10 +792,10 @@ const char *zvp_safety_preset_label(zvp_safety_preset_t p, int lang)
 {
     int li = (lang >= 0 && lang <= 6) ? lang : 1;
     static const char *const k_pre[4][7] = {
-        { "OFF",       "关闭",     "Tắt",          "切",         "ปิด",        "OFF",       "關閉"     },
-        { "Auto Lens", "焦距联动", "Theo tiêu cự", "焦点連動",   "ตามทางยาว",  "Oto Lensa", "焦距連動" },
-        { "Steady",    "稳拍防抖", "Ổn định",      "手ブレ防止", "กันสั่น",     "Stabil",    "穩拍防震" },
-        { "Action",    "高速抓拍", "Tốc cao",      "動体高速",   "แอ็กชัน",     "Aksi",      "高速抓拍" },
+        { "OFF",       "关闭",     "Tắt",          "切",         "ปิด",        "OFF",       "熄咗"       },
+        { "Auto Lens", "焦距联动", "Theo tiêu cự", "焦点連動",   "ตามทางยาว",  "Oto Lensa", "跟焦距"     },
+        { "Steady",    "稳拍防抖", "Ổn định",      "手ブレ防止", "กันสั่น",     "Stabil",    "穩陣防手震" },
+        { "Action",    "高速抓拍", "Tốc cao",      "動体高速",   "แอ็กชัน",     "Aksi",      "高速抓拍"   },
     };
     uint32_t pi = ((uint32_t)p < 4u) ? (uint32_t)p : 0u;
     return k_pre[pi][li];
@@ -803,12 +803,12 @@ const char *zvp_safety_preset_label(zvp_safety_preset_t p, int lang)
 
 const char *zvp_safety_hotkey_label(zvp_safety_hotkey_t hk, int lang)
 {
-    int li = (lang >= 0 && lang <= 5) ? lang : 1;
-    static const char *const k_hk[4][6] = {
-        { "Menu / Lever", "仅菜单/拨杆",   "Menu / Cần",  "メニュー/レバー", "เมนู / ก้านซูม", "Menu / Tuas" },
-        { "DEL (Shoot)",  "DEL短按(拍摄)", "DEL (Chụp)",  "DEL短押し(撮影)", "DEL สั้น (ถ่าย)", "DEL (Foto)"  },
-        { "Hold DEL",     "DEL长按(0.5s)", "Giữ DEL",     "DEL長押し(0.5s)", "กด DEL ค้าง",    "Tahan DEL"   },
-        { "Double FN",    "双击 FN 键",    "Nhấn đúp FN", "FN 2回押し",      "กด FN สองครั้ง", "2x FN"       },
+    int li = (lang >= 0 && lang <= 6) ? lang : 1;
+    static const char *const k_hk[4][7] = {
+        { "Menu / Lever", "仅菜单/拨杆",   "Menu / Cần",  "メニュー/レバー", "เมนู / ก้านซูม", "Menu / Tuas", "只用選單/撥桿" },
+        { "DEL (Shoot)",  "DEL短按(拍摄)", "DEL (Chụp)",  "DEL短押し(撮影)", "DEL สั้น (ถ่าย)", "DEL (Foto)",  "短撳 DEL(影相)" },
+        { "Hold DEL",     "DEL长按(0.5s)", "Giữ DEL",     "DEL長押し(0.5s)", "กด DEL ค้าง",    "Tahan DEL",   "長撳 DEL(0.5s)" },
+        { "Double FN",    "双击 FN 键",    "Nhấn đúp FN", "FN 2回押し",      "กด FN สองครั้ง", "2x FN",       "撳兩下 FN 掣"   },
     };
     if ((uint32_t)hk >= 4u) {
         return "--";
