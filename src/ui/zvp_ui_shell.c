@@ -987,9 +987,12 @@ void zvp_ui_reset_state(zvp_ui_t *ui)
         ui->workbench_mode = false;
         ui->active_page = def_page;
 #if ZVP_FEAT_PB_FOCUS
-        zvp_input_set_extra_float(&rt->input, ZVP_FLOAT_SLOT_PB_STAR, false,
-                                  ZVP_PB_STAR_BTN_X, ZVP_PB_STAR_BTN_Y,
-                                  ZVP_PB_STAR_BTN_W, ZVP_PB_STAR_BTN_H);
+        zvp_runtime_t *rt = zvp_runtime_get();
+        if (rt) {
+            zvp_input_set_extra_float(&rt->input, ZVP_FLOAT_SLOT_PB_STAR, false,
+                                      ZVP_PB_STAR_BTN_X, ZVP_PB_STAR_BTN_Y,
+                                      ZVP_PB_STAR_BTN_W, ZVP_PB_STAR_BTN_H);
+        }
 #endif
         if (ui->built) {
             zvp_ui_switch_page(ui, def_page);
